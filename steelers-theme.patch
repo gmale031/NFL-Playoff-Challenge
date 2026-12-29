@@ -1,0 +1,1219 @@
+diff --git a/index.html b/index.html
+index ccaea87..164220e 100644
+--- a/index.html
++++ b/index.html
+@@ -1 +1 @@
+-<!doctype html><html lang="fi"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#111d2d"/><title>NFL Playoff Challenge</title></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
++<!doctype html><html lang="fi"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#161616"/><title>NFL Playoff Challenge</title></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
+diff --git a/src/App.tsx b/src/App.tsx
+index 28a5354..3759f19 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -13,19 +13,19 @@ const demo=demoMode;
+ const KEY='nfl-challenge-demo-v1';
+ const initial=demoData as unknown as Snapshot;
+ const labels:Record<string,string>={DRAFT:'Valmistelussa',OPEN:'Avoinna',LOCKED:'Lukittu',FINAL:'Päättynyt'};
+-const positionColors:Record<Position,string>={QB:'#5e83d5',RB:'#219879',WR:'#b178bd',TE:'#d2943e',K:'#8c8c99',DEF:'#34768b'};
++const positionColors:Record<Position,string>={QB:'#805800',RB:'#474747',WR:'#755832',TE:'#8b6206',K:'#66615b',DEF:'#232323'};
+ const nav=[{id:'home',label:'Pistetilanne',icon:<LeaderboardIcon/>},{id:'team',label:'Oma joukkue',icon:<GroupsOutlined/>},{id:'stats',label:'Pelaajatilastot',icon:<QueryStats/>},{id:'rules',label:'Säännöt',icon:<RuleOutlined/>},{id:'admin',label:'Hallinta',icon:<SettingsOutlined/>}];
+ const blank:Snapshot=blankSnapshot();
+ function restore():Snapshot {try{return JSON.parse(localStorage.getItem(KEY)||'null')||initial;}catch{return initial;}}
+ function avatar(name:string){return name.replace('Osallistuja ','').slice(0,2).toUpperCase();}
+-function Panel({children,sx={}}:{children:ReactNode,sx?:object}){return <Paper elevation={0} sx={{border:'1px solid #dfe5e9',borderRadius:3,...sx}}>{children}</Paper>}
++function Panel({children,sx={}}:{children:ReactNode,sx?:object}){return <Paper elevation={0} sx={{border:'1px solid var(--steel-border)',borderRadius:3,...sx}}>{children}</Paper>}
+ function Heading({eyebrow,title,description,action}:{eyebrow?:string,title:string,description:string,action?:ReactNode}){return <Stack direction={{xs:'column',sm:'row'}} justifyContent="space-between" alignItems={{sm:'center'}} gap={2} mb={3}><Box>{eyebrow&&<Typography className="eyebrow" mb={.7}>{eyebrow}</Typography>}<Typography variant="h4" component="h1">{title}</Typography><Typography color="text.secondary" mt={.7}>{description}</Typography></Box>{action}</Stack>}
+ function RoundTabs({value,onChange,data}:{value:RoundId,onChange:(r:RoundId)=>void,data:Snapshot}){return <Panel sx={{mb:3}}><Tabs value={value} onChange={(_,v)=>onChange(v)} variant="scrollable" scrollButtons="auto" sx={{'& .MuiTabs-indicator':{height:3},'& .MuiTab-root':{flex:1,minWidth:132,minHeight:72,alignItems:'flex-start',px:2.5,textTransform:'none'}}}>{roundIds.map((id,i)=><Tab key={id} value={id} label={<Box textAlign="left"><Typography variant="caption" color="text.secondary" fontWeight={650}>KIERROS {i+1} {data.rounds.find(r=>r.id===id)?.state==='FINAL'?' • valmis':''}</Typography><Typography fontWeight={750}>{roundNames[id]}</Typography></Box>}/>)}</Tabs></Panel>}
+ function Login(){
+  const [register,setRegister]=useState(false),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[error,setError]=useState(''),[info,setInfo]=useState(''),[busy,setBusy]=useState(false);
+  const submit=async(e:React.FormEvent)=>{e.preventDefault();setBusy(true);setError('');setInfo('');try{await login(email,password,register);}catch(err){setError(messageFor(err))}finally{setBusy(false)}};
+  const reset=async()=>{if(!email.trim()){setError('Syötä sähköpostiosoite ensin.');return}try{await resetPassword(email);setInfo('Jos sähköpostilla on tunnus, saat salasanan palautusviestin.');setError('')}catch(err){setError(messageFor(err))}};
+- return <Box className="login-bg"><Paper elevation={0} sx={{width:'100%',maxWidth:460,p:4,borderRadius:4}}><Stack direction="row" alignItems="center" gap={1.5} mb={4}><Avatar sx={{bgcolor:'#123b59',width:48,height:48}}><SportsFootball/></Avatar><Box><Typography fontWeight={850}>PLAYOFF CHALLENGE</Typography><Typography variant="caption" color="text.secondary">NFL Fantasy</Typography></Box></Stack><Typography variant="h4">{register?'Luo tunnus':'Tervetuloa takaisin'}</Typography><Typography color="text.secondary" mt={1} mb={3}>{register?'Tarvitset myös kilpailun kutsukoodin seuraavassa vaiheessa.':'Kirjaudu luodaksesi joukkueesi.'}</Typography><Stack component="form" gap={2} onSubmit={submit}>{error&&<Alert severity="error">{error}</Alert>}{info&&<Alert severity="info">{info}</Alert>}<TextField label="Sähköposti" type="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)}/><TextField label="Salasana" type="password" autoComplete={register?'new-password':'current-password'} required value={password} onChange={e=>setPassword(e.target.value)} inputProps={{minLength:register?10:1}}/><Button type="submit" variant="contained" size="large" disabled={busy}>{register?'Luo tunnus':'Kirjaudu'}</Button><Button onClick={()=>{setRegister(!register);setError('');setInfo('')}}>{register?'Minulla on jo tunnus':'Luo uusi tunnus'}</Button>{!register&&<Button onClick={()=>void reset()}>Unohditko salasanan?</Button>}</Stack></Paper></Box>
++ return <Box className="login-bg"><Paper elevation={0} sx={{width:'100%',maxWidth:460,p:4,borderRadius:4}}><Stack direction="row" alignItems="center" gap={1.5} mb={4}><Avatar sx={{bgcolor:'var(--steel-gold)',color:'var(--steel-ink)',width:48,height:48}}><SportsFootball/></Avatar><Box><Typography fontWeight={850}>PLAYOFF CHALLENGE</Typography><Typography variant="caption" color="text.secondary">NFL Fantasy</Typography></Box></Stack><Typography variant="h4">{register?'Luo tunnus':'Tervetuloa takaisin'}</Typography><Typography color="text.secondary" mt={1} mb={3}>{register?'Tarvitset myös kilpailun kutsukoodin seuraavassa vaiheessa.':'Kirjaudu luodaksesi joukkueesi.'}</Typography><Stack component="form" gap={2} onSubmit={submit}>{error&&<Alert severity="error">{error}</Alert>}{info&&<Alert severity="info">{info}</Alert>}<TextField label="Sähköposti" type="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)}/><TextField label="Salasana" type="password" autoComplete={register?'new-password':'current-password'} required value={password} onChange={e=>setPassword(e.target.value)} inputProps={{minLength:register?10:1}}/><Button type="submit" variant="contained" size="large" disabled={busy}>{register?'Luo tunnus':'Kirjaudu'}</Button><Button onClick={()=>{setRegister(!register);setError('');setInfo('')}}>{register?'Minulla on jo tunnus':'Luo uusi tunnus'}</Button>{!register&&<Button onClick={()=>void reset()}>Unohditko salasanan?</Button>}</Stack></Paper></Box>
+ }
+ function JoinLeague({uid,onLogout}:{uid:string,onLogout:()=>void}){
+  const [name,setName]=useState(''),[code,setCode]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false);
+@@ -37,9 +37,9 @@ function Dashboard({data,person,onTeam,onView}:{data:Snapshot,person:Participant
+  const top=board[0]; const open=data.rounds.find(r=>isOpen(r)); const latest=open||[...data.rounds].reverse().find(r=>r.state!=='DRAFT')||data.rounds[0];
+  return <>
+  <Heading eyebrow={demo?'HISTORIALLINEN DEMO • 2026':'NFL PLAYOFF CHALLENGE'} title="Pistetilanne" description="Seuraa kisasi sijoituksia ja kaikkien kierrosten pisteitä." action={<Button variant="contained" endIcon={<ArrowForward/>} onClick={onTeam}>Oma joukkue</Button>}/>
+- <Box className="hero"><Box className="field-art" aria-hidden="true"/><Box position="relative"><Stack direction="row" alignItems="center" gap={1} mb={1.2}><Chip label={demo?'Päättynyt esimerkkikausi':open?'Valintakierros avoinna':'Kilpailu'} size="small" sx={{bgcolor:'#d2ed7c',color:'#1d3524',fontWeight:800}}/><Typography variant="caption" sx={{color:'#a7bacb'}}>{roundNames[latest.id]}</Typography></Stack><Typography variant="h4" color="white" sx={{maxWidth:600,fontSize:{xs:28,sm:36}}}>{top?top.person.name+' johtaa kilpailua':'Kokoa oma playoff-joukkue'}</Typography><Typography sx={{color:'#c0cfda',mt:1,maxWidth:540}}>{top?fmt(top.total)+' pistettä yhteensä. Jokainen kierros vaikuttaa lopputulokseen.':'Valitse yhdeksän pelaajaa jokaiselle playoff-kierrokselle.'}</Typography><Button size="small" sx={{mt:2,color:'#e4f6a8'}} endIcon={<ArrowForward/>} onClick={onTeam}>Siirry valintoihin</Button></Box><SportsFootball className="hero-ball"/></Box>
+- <Box className="metric-grid" my={3}>{[{label:'Oma sijoitus',v:rank?'#'+rank:'–',detail:board.length+' osallistujaa',icon:<EmojiEventsOutlined/>},{label:'Omat pisteet',v:fmt(me?.total),detail:'Kokonaispisteet',icon:<QueryStats/>},{label:'Suoritetut kierrokset',v:data.rounds.filter(r=>r.state==='FINAL').length+'/4',detail:'Playoffit',icon:<CheckCircleOutline/>}].map(m=><Panel key={m.label} sx={{p:2.5}}><Stack direction="row" justifyContent="space-between" alignItems="center"><Typography color="text.secondary" fontSize={13} fontWeight={700}>{m.label}</Typography><Avatar variant="rounded" sx={{bgcolor:'#edf3f5',color:'#35617c',width:36,height:36}}>{m.icon}</Avatar></Stack><Typography variant="h4" mt={1}>{m.v}</Typography><Typography color="text.secondary" variant="caption">{m.detail}</Typography></Panel>)}</Box>
+- <Panel><Stack direction={{xs:'column',sm:'row'}} justifyContent="space-between" alignItems={{sm:'center'}} px={2.5} py={2}><Box><Typography variant="h6">Kokonaispistetilanne</Typography><Typography variant="body2" color="text.secondary">Pisteet sisältävät pelaajakohtaiset kertoimet.</Typography></Box><Chip label={board.length+' osallistujaa'} size="small" variant="outlined"/></Stack><TableContainer><Table sx={{minWidth:680}}><TableHead><TableRow><TableCell width={60}>Sija</TableCell><TableCell>Osallistuja</TableCell>{roundIds.map(r=><TableCell key={r} align="right">{roundNames[r]}</TableCell>)}<TableCell align="right">Yhteensä</TableCell></TableRow></TableHead><TableBody>{board.map((row,i)=><TableRow hover key={row.person.id} onClick={()=>onView(row.person.id)} sx={{cursor:'pointer',bgcolor:row.person.id===person.id?'#eff5ee':undefined}}><TableCell><Typography fontWeight={800} color={i===0?'#37763b':'text.secondary'}>{i+1}</Typography></TableCell><TableCell><Stack direction="row" alignItems="center" gap={1.2}><Avatar sx={{width:32,height:32,bgcolor:i===0?'#daecb9':'#e5edf1',color:'#24425a',fontSize:13,fontWeight:800}}>{avatar(row.person.name)}</Avatar><Typography fontWeight={700} fontSize={14}>{row.person.name}{row.person.id===person.id&&<Typography component="span" variant="caption" ml={1} color="text.secondary">(sinä)</Typography>}</Typography></Stack></TableCell>{row.rounds.map(r=><TableCell key={r.id} align="right" sx={{fontVariantNumeric:'tabular-nums'}}>{r.selected&&r.scored?fmt(r.points):'–'}</TableCell>)}<TableCell align="right"><Typography fontWeight={850} color="primary">{fmt(row.total)}</Typography></TableCell></TableRow>)}</TableBody></Table></TableContainer></Panel>
++ <Box className="hero"><Box className="field-art" aria-hidden="true"/><Box position="relative"><Stack direction="row" alignItems="center" gap={1} mb={1.2}><Chip label={demo?'Päättynyt esimerkkikausi':open?'Valintakierros avoinna':'Kilpailu'} size="small" sx={{bgcolor:'var(--steel-gold)',color:'var(--steel-ink)',fontWeight:800}}/><Typography variant="caption" sx={{color:'var(--steel-on-dark-dim)'}}>{roundNames[latest.id]}</Typography></Stack><Typography variant="h4" color="white" sx={{maxWidth:600,fontSize:{xs:28,sm:36}}}>{top?top.person.name+' johtaa kilpailua':'Kokoa oma playoff-joukkue'}</Typography><Typography sx={{color:'var(--steel-on-dark-muted)',mt:1,maxWidth:540}}>{top?fmt(top.total)+' pistettä yhteensä. Jokainen kierros vaikuttaa lopputulokseen.':'Valitse yhdeksän pelaajaa jokaiselle playoff-kierrokselle.'}</Typography><Button size="small" sx={{mt:2,color:'var(--steel-gold)'}} endIcon={<ArrowForward/>} onClick={onTeam}>Siirry valintoihin</Button></Box><SportsFootball className="hero-ball"/></Box>
++ <Box className="metric-grid" my={3}>{[{label:'Oma sijoitus',v:rank?'#'+rank:'–',detail:board.length+' osallistujaa',icon:<EmojiEventsOutlined/>},{label:'Omat pisteet',v:fmt(me?.total),detail:'Kokonaispisteet',icon:<QueryStats/>},{label:'Suoritetut kierrokset',v:data.rounds.filter(r=>r.state==='FINAL').length+'/4',detail:'Playoffit',icon:<CheckCircleOutline/>}].map(m=><Panel key={m.label} sx={{p:2.5}}><Stack direction="row" justifyContent="space-between" alignItems="center"><Typography color="text.secondary" fontSize={13} fontWeight={700}>{m.label}</Typography><Avatar variant="rounded" sx={{bgcolor:'var(--steel-gold-soft)',color:'var(--steel-gold-text)',width:36,height:36}}>{m.icon}</Avatar></Stack><Typography variant="h4" mt={1}>{m.v}</Typography><Typography color="text.secondary" variant="caption">{m.detail}</Typography></Panel>)}</Box>
++ <Panel><Stack direction={{xs:'column',sm:'row'}} justifyContent="space-between" alignItems={{sm:'center'}} px={2.5} py={2}><Box><Typography variant="h6">Kokonaispistetilanne</Typography><Typography variant="body2" color="text.secondary">Pisteet sisältävät pelaajakohtaiset kertoimet.</Typography></Box><Chip label={board.length+' osallistujaa'} size="small" variant="outlined"/></Stack><TableContainer><Table sx={{minWidth:680}}><TableHead><TableRow><TableCell width={60}>Sija</TableCell><TableCell>Osallistuja</TableCell>{roundIds.map(r=><TableCell key={r} align="right">{roundNames[r]}</TableCell>)}<TableCell align="right">Yhteensä</TableCell></TableRow></TableHead><TableBody>{board.map((row,i)=><TableRow hover key={row.person.id} onClick={()=>onView(row.person.id)} sx={{cursor:'pointer',bgcolor:row.person.id===person.id?'var(--steel-gold-soft)':undefined}}><TableCell><Typography fontWeight={800} color={i===0?'var(--steel-gold-text)':'text.secondary'}>{i+1}</Typography></TableCell><TableCell><Stack direction="row" alignItems="center" gap={1.2}><Avatar sx={{width:32,height:32,bgcolor:i===0?'var(--steel-gold)':'var(--steel-neutral)',color:'var(--steel-ink)',fontSize:13,fontWeight:800}}>{avatar(row.person.name)}</Avatar><Typography fontWeight={700} fontSize={14}>{row.person.name}{row.person.id===person.id&&<Typography component="span" variant="caption" ml={1} color="text.secondary">(sinä)</Typography>}</Typography></Stack></TableCell>{row.rounds.map(r=><TableCell key={r.id} align="right" sx={{fontVariantNumeric:'tabular-nums'}}>{r.selected&&r.scored?fmt(r.points):'–'}</TableCell>)}<TableCell align="right"><Typography fontWeight={850} color="primary">{fmt(row.total)}</Typography></TableCell></TableRow>)}</TableBody></Table></TableContainer></Panel>
+  </>
+ }
+ function Team({data,person,round,setRound,editable,onSave}:{data:Snapshot,person:Participant,round:RoundId,setRound:(r:RoundId)=>void,editable:boolean,onSave:(r:RoundId,p:Lineup)=>Promise<void>}){
+@@ -50,17 +50,17 @@ function Team({data,person,round,setRound,editable,onSave}:{data:Snapshot,person
+  const draft={...person,lineups:{...person.lineups,[round]:picks}};
+  const details=lineupDetails(data,draft,round);const count=picks.filter(Boolean).length;const points=details.reduce((s,d)=>s+(d.points??0),0);
+  const save=async()=>{const invalid=validateLineup(round,picks,data);if(invalid){setMessage({type:'error',text:invalid});return}setBusy(true);try{await onSave(round,picks);setMessage({type:'success',text:'Joukkue tallennettu.'})}catch(e){setMessage({type:'error',text:(e as Error).message})}finally{setBusy(false)}};
+- return <><Heading title={editable?'Oma joukkue':person.name+' – joukkue'} description={editable?'Valitse pelaajat jokaiselle kierrokselle. Peräkkäiset valinnat kasvattavat kerrointa.':'Osallistujan valinnat näkyvät vasta kierroksen sulkeuduttua.'}/><RoundTabs data={data} value={round} onChange={setRound}/><Box className="team-grid"><Panel><Box p={2.5}><Stack direction="row" alignItems="center" justifyContent="space-between"><Box><Typography variant="h6">{roundNames[round]}</Typography><Typography variant="body2" color="text.secondary">{count}/9 pelipaikkaa täytetty</Typography></Box><Chip size="small" icon={canEdit?<CheckCircleOutline/>:<LockOutlined/>} label={demo&&editable?'Demo: muokattavissa':current.state==='OPEN'&&!isHidden(current)?'Lukittu':labels[current.state]} color={canEdit?'success':'default'}/></Stack><LinearProgress variant="determinate" value={count/9*100} sx={{mt:2,height:6,borderRadius:3,bgcolor:'#e4e9ec'}}/>{current.locksAt&&<Typography mt={1.5} variant="caption" color="text.secondary">Valinnat sulkeutuvat {new Date(current.locksAt).toLocaleString('fi-FI')}</Typography>}</Box><Divider/>{slots.map((position,i)=>{
++ return <><Heading title={editable?'Oma joukkue':person.name+' – joukkue'} description={editable?'Valitse pelaajat jokaiselle kierrokselle. Peräkkäiset valinnat kasvattavat kerrointa.':'Osallistujan valinnat näkyvät vasta kierroksen sulkeuduttua.'}/><RoundTabs data={data} value={round} onChange={setRound}/><Box className="team-grid"><Panel><Box p={2.5}><Stack direction="row" alignItems="center" justifyContent="space-between"><Box><Typography variant="h6">{roundNames[round]}</Typography><Typography variant="body2" color="text.secondary">{count}/9 pelipaikkaa täytetty</Typography></Box><Chip size="small" icon={canEdit?<CheckCircleOutline/>:<LockOutlined/>} label={demo&&editable?'Demo: muokattavissa':current.state==='OPEN'&&!isHidden(current)?'Lukittu':labels[current.state]} color={canEdit?'success':'default'}/></Stack><LinearProgress variant="determinate" value={count/9*100} sx={{mt:2,height:6,borderRadius:3,bgcolor:'var(--steel-neutral-strong)'}}/>{current.locksAt&&<Typography mt={1.5} variant="caption" color="text.secondary">Valinnat sulkeutuvat {new Date(current.locksAt).toLocaleString('fi-FI')}</Typography>}</Box><Divider/>{slots.map((position,i)=>{
+  const options=data.players.filter(p=>p.position===position&&data.entries.some(e=>e.roundId===round&&e.playerId===p.id));
+- const d=details[i];return <Box key={i} className="slot-row"><Chip label={position} size="small" sx={{bgcolor:positionColors[position]+'20',color:positionColors[position],fontWeight:850,minWidth:46}}/><Autocomplete size="small" disabled={!canEdit} options={options} value={d.player||null} isOptionEqualToValue={(a,b)=>a.id===b.id} getOptionLabel={p=>p.name+(p.team&&p.position!=='DEF'?' · '+p.team:'')} getOptionDisabled={p=>picks.some((x,j)=>j!==i&&x===p.id)} onChange={(_,value)=>{setPicks(p=>p.map((x,j)=>j===i?value?.id||null:x));setMessage(null)}} renderInput={params=><TextField {...params} placeholder="Valitse pelaaja" inputProps={{...params.inputProps,'aria-label':position+' pelaaja '+(i+1)}}/>}/><Chip size="small" label={d.multiplier+'×'} sx={{bgcolor:d.multiplier>1?'#e4f1c1':'#f0f3f5',color:'#385634',fontWeight:800}}/><Typography textAlign="right" fontWeight={750} sx={{fontVariantNumeric:'tabular-nums'}}>{fmt(d.points)}</Typography></Box>
+- })}<Box p={2.5}>{message&&<Alert severity={message.type} sx={{mb:2}}>{message.text}</Alert>}{canEdit?<Stack direction="row" justifyContent="space-between" alignItems="center" gap={1}><Button onClick={()=>setPicks(person.lineups[round]||emptyLineup())}>Peru muutokset</Button><Button variant="contained" disabled={busy||count!==9} onClick={save}>Tallenna joukkue</Button></Stack>:<Alert severity="info">Kierroksen valinnat eivät ole muokattavissa.</Alert>}</Box></Panel><Stack gap={2}><Panel sx={{p:2.5,background:'#14293b',color:'white',border:0}}><Typography color="#b4c6d3" fontSize={13}>KIERROKSEN PISTEET</Typography><Typography variant="h4" mt={1}>{fmt(points)}</Typography><Typography color="#b4c6d3" variant="body2" mt={1}>{details.filter(d=>d.points!==null).length}/9 pelaajalla tulos</Typography></Panel><Panel sx={{p:2.5}}><Typography variant="h6">Kerroin</Typography><Typography color="text.secondary" variant="body2" mt={1}>Säilytä sama pelaaja seuraavalle kierrokselle ja kerroin kasvaa yhdellä. Jos pelaaja jää pois yhdeltä kierrokselta, kerroin palautuu yhteen.</Typography><Stack direction="row" gap={.7} mt={2}>{[1,2,3,4].map(x=><Chip key={x} label={x+'×'} sx={{bgcolor:'#eaf2d7',fontWeight:800}}/>)}</Stack></Panel></Stack></Box></>
++ const d=details[i];return <Box key={i} className="slot-row"><Chip label={position} size="small" sx={{bgcolor:positionColors[position]+'20',color:positionColors[position],fontWeight:850,minWidth:46}}/><Autocomplete size="small" disabled={!canEdit} options={options} value={d.player||null} isOptionEqualToValue={(a,b)=>a.id===b.id} getOptionLabel={p=>p.name+(p.team&&p.position!=='DEF'?' · '+p.team:'')} getOptionDisabled={p=>picks.some((x,j)=>j!==i&&x===p.id)} onChange={(_,value)=>{setPicks(p=>p.map((x,j)=>j===i?value?.id||null:x));setMessage(null)}} renderInput={params=><TextField {...params} placeholder="Valitse pelaaja" inputProps={{...params.inputProps,'aria-label':position+' pelaaja '+(i+1)}}/>}/><Chip size="small" label={d.multiplier+'×'} sx={{bgcolor:d.multiplier>1?'var(--steel-gold-tint)':'var(--steel-neutral)',color:'var(--steel-ink)',fontWeight:800}}/><Typography textAlign="right" fontWeight={750} sx={{fontVariantNumeric:'tabular-nums'}}>{fmt(d.points)}</Typography></Box>
++ })}<Box p={2.5}>{message&&<Alert severity={message.type} sx={{mb:2}}>{message.text}</Alert>}{canEdit?<Stack direction="row" justifyContent="space-between" alignItems="center" gap={1}><Button onClick={()=>setPicks(person.lineups[round]||emptyLineup())}>Peru muutokset</Button><Button variant="contained" disabled={busy||count!==9} onClick={save}>Tallenna joukkue</Button></Stack>:<Alert severity="info">Kierroksen valinnat eivät ole muokattavissa.</Alert>}</Box></Panel><Stack gap={2}><Panel sx={{p:2.5,background:'var(--steel-charcoal)',color:'white',border:0}}><Typography color="var(--steel-on-dark-muted)" fontSize={13}>KIERROKSEN PISTEET</Typography><Typography variant="h4" color="var(--steel-gold)" mt={1}>{fmt(points)}</Typography><Typography color="var(--steel-on-dark-muted)" variant="body2" mt={1}>{details.filter(d=>d.points!==null).length}/9 pelaajalla tulos</Typography></Panel><Panel sx={{p:2.5}}><Typography variant="h6">Kerroin</Typography><Typography color="text.secondary" variant="body2" mt={1}>Säilytä sama pelaaja seuraavalle kierrokselle ja kerroin kasvaa yhdellä. Jos pelaaja jää pois yhdeltä kierrokselta, kerroin palautuu yhteen.</Typography><Stack direction="row" gap={.7} mt={2}>{[1,2,3,4].map(x=><Chip key={x} label={x+'×'} sx={{bgcolor:'var(--steel-gold-tint)',fontWeight:800}}/>)}</Stack></Panel></Stack></Box></>
+ }
+ function PlayerStats({data,round,setRound}:{data:Snapshot,round:RoundId,setRound:(v:RoundId)=>void}){
+  const [search,setSearch]=useState(''),[position,setPosition]=useState('ALL'),[selected,setSelected]=useState<{player:Player,entry:Entry}|null>(null);
+  const rows=data.entries.filter(e=>e.roundId===round).flatMap(entry=>{const player=data.players.find(p=>p.id===entry.playerId);return player?[{player,entry,points:basePoints(player.position,entry)}]:[]}).filter(({player})=>(position==='ALL'||player.position===position)&&(player.name+' '+player.team).toLowerCase().includes(search.toLowerCase())).sort((a,b)=>(b.points??-Infinity)-(a.points??-Infinity));
+  return <><Heading title="Pelaajatilastot" description="Kierroksen toteutuneet tilastot ja peruspisteet ennen kerrointa."/><RoundTabs value={round} onChange={setRound} data={data}/><Panel><Stack direction={{xs:'column',sm:'row'}} gap={2} p={2.5}><TextField size="small" label="Hae pelaajaa" value={search} onChange={e=>setSearch(e.target.value)} fullWidth/><TextField select size="small" label="Pelipaikka" value={position} onChange={e=>setPosition(e.target.value)} sx={{minWidth:150}}><MenuItem value="ALL">Kaikki</MenuItem>{[...new Set(slots)].map(p=><MenuItem key={p} value={p}>{p}</MenuItem>)}</TextField></Stack><TableContainer><Table sx={{minWidth:460}}><TableHead><TableRow><TableCell>Pelaaja</TableCell><TableCell>Pelipaikka</TableCell><TableCell>Tilanne</TableCell><TableCell align="right">Peruspisteet</TableCell></TableRow></TableHead><TableBody>{rows.map(({player,entry,points})=><TableRow hover key={player.id} onClick={()=>setSelected({player,entry})} sx={{cursor:'pointer'}}><TableCell><Typography fontWeight={700}>{player.name}</Typography>{player.team&&<Typography variant="caption" color="text.secondary">{player.team}</Typography>}</TableCell><TableCell><Chip size="small" label={player.position} sx={{bgcolor:positionColors[player.position]+'20',color:positionColors[player.position],fontWeight:800}}/></TableCell><TableCell>{entry.status==='played'?'Tilastot syötetty':entry.status==='bye'?'Ei ottelua':'Odottaa tilastoja'}</TableCell><TableCell align="right" sx={{fontWeight:800}}>{fmt(points)}</TableCell></TableRow>)}</TableBody></Table></TableContainer>{rows.length===0&&<Typography p={3} color="text.secondary">Ei hakua vastaavia pelaajia.</Typography>}</Panel><Dialog open={!!selected} onClose={()=>setSelected(null)} fullWidth maxWidth="xs"><DialogTitle>{selected?.player.name}</DialogTitle><DialogContent>{selected&&<><Typography color="text.secondary" mb={2}>{roundNames[round]} • {selected.player.position}</Typography>{selected.entry.status==='played'?fields[selected.player.position].map(f=><Stack key={f.key} direction="row" justifyContent="space-between" py={.8}><Typography>{f.label}</Typography><Typography fontWeight={700}>{selected.entry.stats[f.key]??'–'}</Typography></Stack>):<Alert severity="info">Ei ottelutilastoja.</Alert>}<Divider sx={{my:2}}/><Stack direction="row" justifyContent="space-between"><Typography fontWeight={800}>Peruspisteet</Typography><Typography fontWeight={800}>{fmt(basePoints(selected.player.position,selected.entry))}</Typography></Stack></>}</DialogContent><DialogActions><Button onClick={()=>setSelected(null)}>Sulje</Button></DialogActions></Dialog></>
+ }
+-function Rules(){return <><Heading title="Kilpailun säännöt" description="Pisteytys Excelin Pisteet-välilehden mukaisesti."/><Panel sx={{p:3,mb:2}}><Typography variant="h6">Joukkue ja kerroin</Typography><Typography mt={1} color="text.secondary">Valitse 1 QB, 2 RB, 3 WR, 1 TE, 1 K ja 1 DEF jokaiselle kierrokselle. Sama pelaaja voi olla vain yhdessä pelipaikassa, mutta muut osallistujat voivat valita hänet. Peräkkäisillä kierroksilla säilytetyn pelaajan kerroin on 1–4. Bye-kierroksella valittu pelaaja saa nolla pistettä mutta valinta lasketaan putkeen. Pisteet voivat olla negatiivisia ja desimaaleja. Kiinniotoista ei anneta PPR-pisteitä.</Typography></Panel><Box className="rules-grid">{(['QB','RB','K','DEF'] as Position[]).map(pos=><Panel sx={{p:2.5}} key={pos}><Typography variant="h6" mb={1}>{pos==='RB'?'RB / WR / TE':pos}</Typography>{fields[pos].filter(f=>f.factor!==undefined).map(f=><Stack direction="row" justifyContent="space-between" key={f.key} py={1} borderBottom="1px solid #edf0f2"><Typography variant="body2">{f.label}</Typography><Typography variant="body2" fontWeight={750}>{f.factor===.04?'1 / 25 yd':f.factor===.1?'1 / 10 yd':f.factor}</Typography></Stack>)}{pos==='DEF'&&<><Typography fontWeight={800} mt={2}>Päästetyt pisteet</Typography>{['0: 10','1–6: 7','7–13: 4','14–20: 1','21–27: 0','28–34: −1','35+: −4'].map(x=><Typography key={x} variant="body2" py={.5}>{x} p</Typography>)}<Typography fontWeight={800} mt={2}>Päästetyt jaardit</Typography>{['0–99: 8','100–199: 6','200–299: 4','300–399: 3','400–449: 2','450–499: 1','500+: 0'].map(x=><Typography key={x} variant="body2" py={.5}>{x} p</Typography>)}</>}</Panel>)}</Box></>}
++function Rules(){return <><Heading title="Kilpailun säännöt" description="Pisteytys Excelin Pisteet-välilehden mukaisesti."/><Panel sx={{p:3,mb:2}}><Typography variant="h6">Joukkue ja kerroin</Typography><Typography mt={1} color="text.secondary">Valitse 1 QB, 2 RB, 3 WR, 1 TE, 1 K ja 1 DEF jokaiselle kierrokselle. Sama pelaaja voi olla vain yhdessä pelipaikassa, mutta muut osallistujat voivat valita hänet. Peräkkäisillä kierroksilla säilytetyn pelaajan kerroin on 1–4. Bye-kierroksella valittu pelaaja saa nolla pistettä mutta valinta lasketaan putkeen. Pisteet voivat olla negatiivisia ja desimaaleja. Kiinniotoista ei anneta PPR-pisteitä.</Typography></Panel><Box className="rules-grid">{(['QB','RB','K','DEF'] as Position[]).map(pos=><Panel sx={{p:2.5}} key={pos}><Typography variant="h6" mb={1}>{pos==='RB'?'RB / WR / TE':pos}</Typography>{fields[pos].filter(f=>f.factor!==undefined).map(f=><Stack direction="row" justifyContent="space-between" key={f.key} py={1} borderBottom="1px solid var(--steel-border-light)"><Typography variant="body2">{f.label}</Typography><Typography variant="body2" fontWeight={750}>{f.factor===.04?'1 / 25 yd':f.factor===.1?'1 / 10 yd':f.factor}</Typography></Stack>)}{pos==='DEF'&&<><Typography fontWeight={800} mt={2}>Päästetyt pisteet</Typography>{['0: 10','1–6: 7','7–13: 4','14–20: 1','21–27: 0','28–34: −1','35+: −4'].map(x=><Typography key={x} variant="body2" py={.5}>{x} p</Typography>)}<Typography fontWeight={800} mt={2}>Päästetyt jaardit</Typography>{['0–99: 8','100–199: 6','200–299: 4','300–399: 3','400–449: 2','450–499: 1','500+: 0'].map(x=><Typography key={x} variant="body2" py={.5}>{x} p</Typography>)}</>}</Panel>)}</Box></>}
+ function Admin({data,round,setRound,saveRound,saveEntry,savePlayer}:{data:Snapshot,round:RoundId,setRound:(v:RoundId)=>void,saveRound:(r:Round)=>Promise<void>,saveEntry:(e:Entry)=>Promise<void>,savePlayer:(p:Player)=>Promise<void>}){
+  const current=data.rounds.find(r=>r.id===round)!;
+  const [state,setState]=useState<Round['state']>(current.state),[opens,setOpens]=useState(''),[locks,setLocks]=useState(''),[playerId,setPlayerId]=useState(''),[status,setStatus]=useState<StatStatus>('pending'),[stats,setStats]=useState<Stats>({}),[name,setName]=useState(''),[position,setPosition]=useState<Position>('QB'),[team,setTeam]=useState(''),[message,setMessage]=useState<{type:'error'|'success',text:string}|null>(null);
+@@ -103,6 +103,6 @@ export default function App(){
+  if(!demo&&!authUser)return <Login/>;
+  if(!demo&&identity&&identity.name===null)return <JoinLeague uid={me} onLogout={logout}/>;
+  if(!actualPerson)return <Box p={4}><Typography variant="h5">{loading?'Ladataan kilpailua…':'Kilpailun tietoja ei voitu ladata.'}</Typography>{error&&<Alert severity="error" sx={{my:2}}>{error}</Alert>}<Button onClick={()=>setRetry(r=>r+1)}>Yritä uudelleen</Button><Button onClick={logout}>Kirjaudu ulos</Button></Box>;
+- const navBody=<Box className="sidebar"><Stack direction="row" alignItems="center" gap={1.4} p={2.5} mb={2}><Avatar variant="rounded" sx={{width:44,height:44,bgcolor:'#d5ed83',color:'#142b37'}}><SportsFootball/></Avatar><Box><Typography fontSize={13} fontWeight={900} letterSpacing={.3}>PLAYOFF</Typography><Typography fontSize={13} color="#b2c3d0" fontWeight={700}>CHALLENGE</Typography></Box></Stack><Typography className="nav-caption">KILPAILU</Typography><List sx={{px:1.5,py:1}}>{nav.filter(n=>n.id!=='admin'||canAdmin).map(n=><ListItemButton key={n.id} selected={page===n.id} onClick={()=>navigate(n.id)} sx={{borderRadius:2,mb:.5,'&.Mui-selected':{bgcolor:'#2a4458',color:'#d6ed83'},'&.Mui-selected:hover':{bgcolor:'#365166'},'&:hover':{bgcolor:'#20394b'}}}><ListItemIcon sx={{color:'inherit',minWidth:37}}>{n.icon}</ListItemIcon><ListItemText primary={n.label} primaryTypographyProps={{fontWeight:650,fontSize:14}}/></ListItemButton>)}</List><Box flex={1}/><Box p={2.5}><Divider sx={{borderColor:'#344654',mb:2}}/><Stack direction="row" alignItems="center" gap={1.2}><Avatar sx={{bgcolor:'#3c596a',width:35,height:35,fontWeight:800,fontSize:14}}>{avatar(actualPerson.name)}</Avatar><Box flex={1}><Typography fontWeight={750} fontSize={14}>{actualPerson.name}</Typography><Typography fontSize={12} color="#a6b6c4">{demo?'Demo-osallistuja':actualPerson.role==='ADMIN'?'Ylläpitäjä':'Osallistuja'}</Typography></Box></Stack>{demo?<Button sx={{mt:2,color:'#e3eca7'}} startIcon={<Add/>} onClick={()=>setNewUser(true)}>Uusi demojoukkue</Button>:<Button sx={{mt:2,color:'#c9d6de'}} startIcon={<Logout/>} onClick={logout}>Kirjaudu ulos</Button>}</Box></Box>;
+- return <Box className="shell"><Box className="desktop-nav">{navBody}</Box><Drawer open={mobile} onClose={()=>setMobile(false)} sx={{display:{md:'none'},'& .MuiDrawer-paper':{width:242}}}>{navBody}</Drawer><Box className="workspace"><AppBar position="sticky" elevation={0} color="inherit" sx={{borderBottom:'1px solid #dce4e8',bgcolor:'#fff'}}><Toolbar sx={{gap:1.5}}><Button sx={{display:{md:'none'},minWidth:0,p:1}} aria-label="Valikko" onClick={()=>setMobile(true)}><MenuIcon/></Button><Typography fontWeight={750} fontSize={14}>NFL Playoff Challenge</Typography><Box flex={1}/>{demo?<Chip size="small" label="Demotila" sx={{bgcolor:'#f4eacb',color:'#785a1d',fontWeight:800}}/>:<Chip size="small" icon={<Sync/>} label={error?"Yhteysvirhe":"Firebase"} variant="outlined" color={error?"error":"success"}/>}<Avatar sx={{width:32,height:32,bgcolor:'#e7eef1',color:'#38596e',fontWeight:800,fontSize:12}}><PersonOutline fontSize="small"/></Avatar></Toolbar></AppBar><Container maxWidth="lg" sx={{py:{xs:3,md:4}}}>{demo&&<Alert severity="info" sx={{mb:2.5}} action={<Button color="inherit" size="small" onClick={()=>{setData(initial);setDemoPerson('demo-1');localStorage.setItem('nfl-demo-person','demo-1');setViewId(null)}}>Palauta demo</Button>}>Excelin 2026-esimerkkidata. Muutokset tallentuvat vain tähän selaimeen, eivät muille osallistujille.</Alert>}{error&&<Alert severity="error" sx={{mb:2}} action={<Button color="inherit" size="small" onClick={()=>setRetry(r=>r+1)}>Yritä uudelleen</Button>}>{error}</Alert>}{page==='home'&&<Dashboard person={actualPerson} data={data} onTeam={()=>navigate('team')} onView={id=>{setViewId(id);setPage('team')}}/>}{page==='team'&&<Team data={data} person={data.participants.find(p=>p.id===viewId)||actualPerson} round={round} setRound={setRound} editable={!viewId||viewId===actualPerson.id} onSave={save}/>} {page==='stats'&&<PlayerStats data={data} round={round} setRound={setRound}/>} {page==='rules'&&<Rules/>}{page==='admin'&&canAdmin&&<Admin data={data} round={round} setRound={setRound} saveRound={saveRound} saveEntry={saveEntry} savePlayer={savePlayer}/>}<Typography variant="caption" color="text.secondary" display="block" mt={4}>Playoff Challenge • 4 kierrosta · 9 pelipaikkaa</Typography></Container></Box><Dialog open={newUser} onClose={()=>setNewUser(false)} maxWidth="xs" fullWidth><DialogTitle>Uusi demojoukkue</DialogTitle><DialogContent><TextField autoFocus fullWidth label="Näyttönimi" value={newName} onChange={e=>setNewName(e.target.value)} sx={{mt:1}}/></DialogContent><DialogActions><Button onClick={()=>setNewUser(false)}>Peruuta</Button><Button variant="contained" disabled={!newName.trim()} onClick={()=>{const id=crypto.randomUUID();setData(d=>({...d,participants:[...d.participants,{id,name:newName.trim(),role:'USER',lineups:{}}]}));setDemoPerson(id);localStorage.setItem('nfl-demo-person',id);setNewName('');setNewUser(false);navigate('team')}}>Luo joukkue</Button></DialogActions></Dialog></Box>
++ const navBody=<Box className="sidebar"><Stack direction="row" alignItems="center" gap={1.4} p={2.5} mb={2}><Avatar variant="rounded" sx={{width:44,height:44,bgcolor:'var(--steel-gold)',color:'var(--steel-ink)'}}><SportsFootball/></Avatar><Box><Typography fontFamily={'Barlow Condensed, system-ui, sans-serif'} fontSize={19} lineHeight={1} fontWeight={800} letterSpacing={.5}>PLAYOFF</Typography><Typography fontFamily={'Barlow Condensed, system-ui, sans-serif'} fontSize={15} lineHeight={1.2} letterSpacing={1} color="var(--steel-gold)" fontWeight={700}>CHALLENGE</Typography></Box></Stack><Typography className="nav-caption">KILPAILU</Typography><List sx={{px:1.5,py:1}}>{nav.filter(n=>n.id!=='admin'||canAdmin).map(n=><ListItemButton key={n.id} selected={page===n.id} onClick={()=>navigate(n.id)} sx={{borderRadius:2,mb:.5,'&.Mui-selected':{bgcolor:'var(--steel-gold)',color:'var(--steel-ink)'},'&.Mui-selected:hover':{bgcolor:'var(--steel-gold-hover)'},'&:hover':{bgcolor:'var(--steel-charcoal-hover)'}}}><ListItemIcon sx={{color:'inherit',minWidth:37}}>{n.icon}</ListItemIcon><ListItemText primary={n.label} primaryTypographyProps={{fontWeight:650,fontSize:14}}/></ListItemButton>)}</List><Box flex={1}/><Box p={2.5}><Divider sx={{borderColor:'var(--steel-dark-border)',mb:2}}/><Stack direction="row" alignItems="center" gap={1.2}><Avatar sx={{bgcolor:'var(--steel-charcoal-hover)',width:35,height:35,fontWeight:800,fontSize:14}}>{avatar(actualPerson.name)}</Avatar><Box flex={1}><Typography fontWeight={750} fontSize={14}>{actualPerson.name}</Typography><Typography fontSize={12} color="var(--steel-on-dark-dim)">{demo?'Demo-osallistuja':actualPerson.role==='ADMIN'?'Ylläpitäjä':'Osallistuja'}</Typography></Box></Stack>{demo?<Button sx={{mt:2,color:'var(--steel-gold)'}} startIcon={<Add/>} onClick={()=>setNewUser(true)}>Uusi demojoukkue</Button>:<Button sx={{mt:2,color:'var(--steel-on-dark-muted)'}} startIcon={<Logout/>} onClick={logout}>Kirjaudu ulos</Button>}</Box></Box>;
++ return <Box className="shell"><Box className="desktop-nav">{navBody}</Box><Drawer open={mobile} onClose={()=>setMobile(false)} sx={{display:{md:'none'},'& .MuiDrawer-paper':{width:242}}}>{navBody}</Drawer><Box className="workspace"><AppBar position="sticky" elevation={0} color="inherit" sx={{borderBottom:'1px solid var(--steel-border)',bgcolor:'#fff'}}><Toolbar sx={{gap:1.5}}><Button sx={{display:{md:'none'},minWidth:0,p:1}} aria-label="Valikko" onClick={()=>setMobile(true)}><MenuIcon/></Button><Typography fontWeight={750} fontSize={14}>NFL Playoff Challenge</Typography><Box flex={1}/>{demo?<Chip size="small" label="Demotila" sx={{bgcolor:'var(--steel-gold-tint)',color:'var(--steel-gold-text)',fontWeight:800}}/>:<Chip size="small" icon={<Sync/>} label={error?"Yhteysvirhe":"Firebase"} variant="outlined" color={error?"error":"success"}/>}<Avatar sx={{width:32,height:32,bgcolor:'var(--steel-neutral)',color:'var(--steel-ink)',fontWeight:800,fontSize:12}}><PersonOutline fontSize="small"/></Avatar></Toolbar></AppBar><Container maxWidth="lg" sx={{py:{xs:3,md:4}}}>{demo&&<Alert severity="info" sx={{mb:2.5}} action={<Button color="inherit" size="small" onClick={()=>{setData(initial);setDemoPerson('demo-1');localStorage.setItem('nfl-demo-person','demo-1');setViewId(null)}}>Palauta demo</Button>}>Excelin 2026-esimerkkidata. Muutokset tallentuvat vain tähän selaimeen, eivät muille osallistujille.</Alert>}{error&&<Alert severity="error" sx={{mb:2}} action={<Button color="inherit" size="small" onClick={()=>setRetry(r=>r+1)}>Yritä uudelleen</Button>}>{error}</Alert>}{page==='home'&&<Dashboard person={actualPerson} data={data} onTeam={()=>navigate('team')} onView={id=>{setViewId(id);setPage('team')}}/>}{page==='team'&&<Team data={data} person={data.participants.find(p=>p.id===viewId)||actualPerson} round={round} setRound={setRound} editable={!viewId||viewId===actualPerson.id} onSave={save}/>} {page==='stats'&&<PlayerStats data={data} round={round} setRound={setRound}/>} {page==='rules'&&<Rules/>}{page==='admin'&&canAdmin&&<Admin data={data} round={round} setRound={setRound} saveRound={saveRound} saveEntry={saveEntry} savePlayer={savePlayer}/>}<Typography variant="caption" color="text.secondary" display="block" mt={4}>Playoff Challenge • 4 kierrosta · 9 pelipaikkaa</Typography></Container></Box><Dialog open={newUser} onClose={()=>setNewUser(false)} maxWidth="xs" fullWidth><DialogTitle>Uusi demojoukkue</DialogTitle><DialogContent><TextField autoFocus fullWidth label="Näyttönimi" value={newName} onChange={e=>setNewName(e.target.value)} sx={{mt:1}}/></DialogContent><DialogActions><Button onClick={()=>setNewUser(false)}>Peruuta</Button><Button variant="contained" disabled={!newName.trim()} onClick={()=>{const id=crypto.randomUUID();setData(d=>({...d,participants:[...d.participants,{id,name:newName.trim(),role:'USER',lineups:{}}]}));setDemoPerson(id);localStorage.setItem('nfl-demo-person',id);setNewName('');setNewUser(false);navigate('team')}}>Luo joukkue</Button></DialogActions></Dialog></Box>
+ }
+diff --git a/src/fonts/OFL-Barlow.txt b/src/fonts/OFL-Barlow.txt
+new file mode 100644
+index 0000000..2f22ba6
+--- /dev/null
++++ b/src/fonts/OFL-Barlow.txt
+@@ -0,0 +1,93 @@
++Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
++
++This Font Software is licensed under the SIL Open Font License, Version 1.1.
++This license is copied below, and is also available with a FAQ at:
++http://scripts.sil.org/OFL
++
++
++-----------------------------------------------------------
++SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
++-----------------------------------------------------------
++
++PREAMBLE
++The goals of the Open Font License (OFL) are to stimulate worldwide
++development of collaborative font projects, to support the font creation
++efforts of academic and linguistic communities, and to provide a free and
++open framework in which fonts may be shared and improved in partnership
++with others.
++
++The OFL allows the licensed fonts to be used, studied, modified and
++redistributed freely as long as they are not sold by themselves. The
++fonts, including any derivative works, can be bundled, embedded, 
++redistributed and/or sold with any software provided that any reserved
++names are not used by derivative works. The fonts and derivatives,
++however, cannot be released under any other type of license. The
++requirement for fonts to remain under this license does not apply
++to any document created using the fonts or their derivatives.
++
++DEFINITIONS
++"Font Software" refers to the set of files released by the Copyright
++Holder(s) under this license and clearly marked as such. This may
++include source files, build scripts and documentation.
++
++"Reserved Font Name" refers to any names specified as such after the
++copyright statement(s).
++
++"Original Version" refers to the collection of Font Software components as
++distributed by the Copyright Holder(s).
++
++"Modified Version" refers to any derivative made by adding to, deleting,
++or substituting -- in part or in whole -- any of the components of the
++Original Version, by changing formats or by porting the Font Software to a
++new environment.
++
++"Author" refers to any designer, engineer, programmer, technical
++writer or other person who contributed to the Font Software.
++
++PERMISSION & CONDITIONS
++Permission is hereby granted, free of charge, to any person obtaining
++a copy of the Font Software, to use, study, copy, merge, embed, modify,
++redistribute, and sell modified and unmodified copies of the Font
++Software, subject to the following conditions:
++
++1) Neither the Font Software nor any of its individual components,
++in Original or Modified Versions, may be sold by itself.
++
++2) Original or Modified Versions of the Font Software may be bundled,
++redistributed and/or sold with any software, provided that each copy
++contains the above copyright notice and this license. These can be
++included either as stand-alone text files, human-readable headers or
++in the appropriate machine-readable metadata fields within text or
++binary files as long as those fields can be easily viewed by the user.
++
++3) No Modified Version of the Font Software may use the Reserved Font
++Name(s) unless explicit written permission is granted by the corresponding
++Copyright Holder. This restriction only applies to the primary font name as
++presented to the users.
++
++4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
++Software shall not be used to promote, endorse or advertise any
++Modified Version, except to acknowledge the contribution(s) of the
++Copyright Holder(s) and the Author(s) or with their explicit written
++permission.
++
++5) The Font Software, modified or unmodified, in part or in whole,
++must be distributed entirely under this license, and must not be
++distributed under any other license. The requirement for fonts to
++remain under this license does not apply to any document created
++using the Font Software.
++
++TERMINATION
++This license becomes null and void if any of the above conditions are
++not met.
++
++DISCLAIMER
++THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
++EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
++MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
++OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
++COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
++INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
++DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
++FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
++OTHER DEALINGS IN THE FONT SOFTWARE.
+diff --git a/src/fonts/barlow-condensed-700.woff2 b/src/fonts/barlow-condensed-700.woff2
+new file mode 100644
+index 0000000000000000000000000000000000000000..f468f41a41af71f3478f821678672a4d3c3f2c81
+GIT binary patch
+literal 22388
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/src/fonts/barlow-condensed-800.woff2 b/src/fonts/barlow-condensed-800.woff2
+new file mode 100644
+index 0000000000000000000000000000000000000000..8ee41e1295704249e73e90817b6a61070790738f
+GIT binary patch
+literal 22408
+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
+L=bwa&qIhEuspCGR
+
+literal 0
+HcmV?d00001
+
+diff --git a/src/main.tsx b/src/main.tsx
+index 67cbe77..685f305 100644
+--- a/src/main.tsx
++++ b/src/main.tsx
+@@ -1,7 +1,73 @@
+ import React from 'react';
+ import { createRoot } from 'react-dom/client';
+-import { ThemeProvider,createTheme,CssBaseline } from '@mui/material';
++import { ThemeProvider, createTheme, CssBaseline } from '@mui/material';
+ import App from './App';
+ import './style.css';
+-const theme=createTheme({palette:{mode:'light',primary:{main:'#123b59'},secondary:{main:'#d0ed76'},background:{default:'#f1f3f5',paper:'#fff'},text:{primary:'#142636',secondary:'#647181'}},typography:{fontFamily:'Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',button:{textTransform:'none',fontWeight:700},h4:{fontWeight:800,letterSpacing:'-.04em'},h5:{fontWeight:800,letterSpacing:'-.025em'},h6:{fontWeight:750,letterSpacing:'-.025em'}},shape:{borderRadius:12},components:{MuiButton:{defaultProps:{disableElevation:true}},MuiPaper:{styleOverrides:{root:{backgroundImage:'none'}}},MuiTableCell:{styleOverrides:{head:{fontWeight:700,color:'#667585',fontSize:12},root:{borderBottom:'1px solid #e8edf0'}}},MuiOutlinedInput:{styleOverrides:{root:{borderRadius:9}}}}});
+-createRoot(document.getElementById('root')!).render(<React.StrictMode><ThemeProvider theme={theme}><CssBaseline/><App/></ThemeProvider></React.StrictMode>);
++
++const headingFont = '"Barlow Condensed", "Arial Narrow", "Roboto Condensed", system-ui, sans-serif';
++const theme = createTheme({
++  palette: {
++    mode: 'light',
++    primary: { main: '#232323', light: '#4b4b4b', dark: '#111111', contrastText: '#ffffff' },
++    secondary: { main: '#ffb612', light: '#ffcf59', dark: '#d89a00', contrastText: '#181818' },
++    background: { default: '#f4f3ef', paper: '#ffffff' },
++    text: { primary: '#1b1b1b', secondary: '#62605b' },
++    divider: '#dedcd5',
++  },
++  typography: {
++    fontFamily: 'Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
++    button: { textTransform: 'none', fontWeight: 700 },
++    h4: { fontFamily: headingFont, fontWeight: 800, letterSpacing: '.01em', lineHeight: 1.15, fontVariantNumeric: 'tabular-nums' },
++    h5: { fontFamily: headingFont, fontWeight: 700, letterSpacing: '.015em', lineHeight: 1.2 },
++    h6: { fontFamily: headingFont, fontWeight: 700, letterSpacing: '.015em', lineHeight: 1.25, fontSize: '1.5rem' },
++  },
++  shape: { borderRadius: 12 },
++  components: {
++    MuiButton: {
++      defaultProps: { disableElevation: true },
++      styleOverrides: {
++        containedPrimary: {
++          backgroundColor: '#ffb612',
++          color: '#181818',
++          '&:hover': { backgroundColor: '#e5a400' },
++          '&.Mui-focusVisible': { outline: '3px solid #816000', outlineOffset: 2 },
++        },
++      },
++    },
++    MuiPaper: { styleOverrides: { root: { backgroundImage: 'none' } } },
++    MuiTableCell: {
++      styleOverrides: {
++        head: { fontWeight: 750, color: '#514e46', fontSize: 12, backgroundColor: '#f7f6f2' },
++        root: { borderBottom: '1px solid #e8e5de' },
++      },
++    },
++    MuiTabs: { styleOverrides: { indicator: { backgroundColor: '#ffb612' } } },
++    MuiTab: { styleOverrides: { root: { '&.Mui-selected': { color: '#181818' } } } },
++    MuiLinearProgress: { styleOverrides: { barColorPrimary: { backgroundColor: '#ffb612' } } },
++    MuiOutlinedInput: {
++      styleOverrides: {
++        root: {
++          borderRadius: 9,
++          '&.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: '#9a6b00' },
++        },
++      },
++    },
++    MuiAlert: {
++      styleOverrides: {
++        standardInfo: {
++          backgroundColor: '#fff5db',
++          color: '#64490f',
++          '& .MuiAlert-icon': { color: '#835d04' },
++        },
++      },
++    },
++  },
++});
++createRoot(document.getElementById('root')!).render(
++  <React.StrictMode>
++    <ThemeProvider theme={theme}>
++      <CssBaseline />
++      <App />
++    </ThemeProvider>
++  </React.StrictMode>
++);
+diff --git a/src/style.css b/src/style.css
+index 2c0a384..c6a4956 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -1 +1,74 @@
+-*{box-sizing:border-box}body{margin:0}.shell{display:flex;min-height:100vh}.desktop-nav{width:242px;flex-shrink:0;position:sticky;top:0;height:100vh}.sidebar{background:#142637;color:#ecf0f4;display:flex;flex-direction:column;height:100%;width:242px}.workspace{min-width:0;flex:1}.nav-caption{font-size:10px!important;letter-spacing:1.4px!important;color:#8195a5;margin-left:24px!important;font-weight:800!important}.eyebrow{font-size:11px!important;letter-spacing:1.6px!important;font-weight:800!important;color:#406675}.hero{background:linear-gradient(112deg,#18364f,#244c57);border-radius:16px;position:relative;overflow:hidden;padding:32px;min-height:200px;display:flex;align-items:center;justify-content:space-between}.hero-ball{font-size:148px!important;color:#d4eb85;transform:rotate(-25deg);opacity:.22;margin-right:24px;position:relative}.field-art{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent 85px,#ffffff14 85px,#ffffff14 87px);mask-image:linear-gradient(90deg,transparent 20%,black)}.metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.team-grid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(210px,1fr);gap:20px;align-items:start}.slot-row{display:grid;grid-template-columns:48px minmax(100px,1fr) 44px 70px;gap:12px;align-items:center;padding:11px 20px;border-bottom:1px solid #e8edf0}.rules-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.stats-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.login-bg{min-height:100vh;background:radial-gradient(circle at 85% 15%,#325d63,#172d42 50%,#142637);display:grid;place-items:center;padding:20px}@media(max-width:899px){.desktop-nav{display:none}.team-grid{grid-template-columns:1fr}.hero-ball{font-size:100px!important;margin-right:0}}@media(max-width:600px){.metric-grid{grid-template-columns:1fr;gap:10px}.hero{padding:24px}.hero-ball{display:none!important}.slot-row{grid-template-columns:42px minmax(90px,1fr) 35px 52px;gap:6px;padding:10px}.slot-row .MuiChip-label{padding:0 6px}.rules-grid,.stats-fields{grid-template-columns:1fr}.hero .MuiTypography-h4{font-size:27px!important}}
++@font-face {
++  font-family: 'Barlow Condensed';
++  src: url('./fonts/barlow-condensed-700.woff2') format('woff2');
++  font-style: normal;
++  font-weight: 700;
++  font-display: swap;
++}
++@font-face {
++  font-family: 'Barlow Condensed';
++  src: url('./fonts/barlow-condensed-800.woff2') format('woff2');
++  font-style: normal;
++  font-weight: 800;
++  font-display: swap;
++}
++:root {
++  --steel-ink: #181818;
++  --steel-black: #161616;
++  --steel-charcoal: #272727;
++  --steel-charcoal-hover: #323232;
++  --steel-dark-border: #414141;
++  --steel-gold: #ffb612;
++  --steel-gold-hover: #e5a400;
++  --steel-gold-text: #805800;
++  --steel-gold-tint: #fff0c9;
++  --steel-gold-soft: #fff6dd;
++  --steel-light: #f4f3ef;
++  --steel-neutral: #efede8;
++  --steel-neutral-strong: #e5e2db;
++  --steel-border: #dedcd5;
++  --steel-border-light: #e8e5de;
++  --steel-muted: #62605b;
++  --steel-on-dark: #f8f6f0;
++  --steel-on-dark-muted: #c9c5bc;
++  --steel-on-dark-dim: #b6b2aa;
++}
++* { box-sizing: border-box; }
++body { margin: 0; }
++::selection { color: var(--steel-ink); background: var(--steel-gold); }
++.shell { display: flex; min-height: 100vh; }
++.desktop-nav { width: 242px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; }
++.sidebar { background: var(--steel-black); color: var(--steel-on-dark); display: flex; flex-direction: column; height: 100%; width: 242px; }
++.workspace { min-width: 0; flex: 1; }
++.nav-caption { font-size: 10px !important; letter-spacing: 1.4px !important; color: var(--steel-on-dark-dim); margin-left: 24px !important; font-weight: 800 !important; }
++.eyebrow { font-size: 11px !important; letter-spacing: 1.6px !important; font-weight: 800 !important; color: var(--steel-gold-text); }
++.hero {
++  background: linear-gradient(112deg, #151515 0%, #232323 60%, #373027 100%);
++  box-shadow: inset 4px 0 0 var(--steel-gold);
++  border-radius: 16px;
++  position: relative;
++  overflow: hidden;
++  padding: 32px;
++  min-height: 200px;
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++}
++.hero-ball { font-size: 148px !important; color: var(--steel-gold); transform: rotate(-25deg); opacity: .46; margin-right: 24px; position: relative; }
++.field-art { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0, transparent 85px, #ffb61215 85px, #ffb61215 87px); mask-image: linear-gradient(90deg, transparent 20%, black); }
++.metric-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
++.team-grid { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(210px, 1fr); gap: 20px; align-items: start; }
++.slot-row { display: grid; grid-template-columns: 48px minmax(100px, 1fr) 44px 70px; gap: 12px; align-items: center; padding: 11px 20px; border-bottom: 1px solid var(--steel-border-light); }
++.rules-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
++.stats-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
++.login-bg { min-height: 100vh; background: radial-gradient(circle at 85% 15%, #483b20, #28241d 38%, #161616 72%); display: grid; place-items: center; padding: 20px; }
++@media (max-width: 899px) { .desktop-nav { display: none; } .team-grid { grid-template-columns: 1fr; } .hero-ball { font-size: 100px !important; margin-right: 0; } }
++@media (max-width: 600px) {
++  .metric-grid { grid-template-columns: 1fr; gap: 10px; }
++  .hero { padding: 24px; }
++  .hero-ball { display: none !important; }
++  .slot-row { grid-template-columns: 42px minmax(90px, 1fr) 35px 52px; gap: 6px; padding: 10px; }
++  .slot-row .MuiChip-label { padding: 0 6px; }
++  .rules-grid, .stats-fields { grid-template-columns: 1fr; }
++  .hero .MuiTypography-h4 { font-size: 27px !important; }
++}
