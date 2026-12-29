@@ -1,0 +1,144 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function self(uid) { return signedIn() && request.auth.uid == uid; }
+    function memberPath(uid) { return /databases/$(database)/documents/memberships/$(uid); }
+    function member() { return signedIn() && exists(memberPath(request.auth.uid)); }
+    function admin() {
+      return member() &&
+        get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.enabled == true;
+    }
+    function validRoundId(r) { return r in ['WC','DIV','CONF','SB']; }
+    function validPosition(p) { return p in ['QB','RB','WR','TE','K','DEF']; }
+    function validId(id) { return id is string && id.matches('^[A-Za-z0-9_-]{1,64}$'); }
+    function roundPath(r) { return /databases/$(database)/documents/rounds/$(r); }
+    function catalogPath(r) { return /databases/$(database)/documents/rounds/$(r)/catalog/positions; }
+    function released(data) {
+      return data.state in ['LOCKED','FINAL'] ||
+       (data.state == 'OPEN' && data.locksAt is timestamp && request.time >= data.locksAt);
+    }
+    function openRound(data) {
+      return data.state == 'OPEN' && data.opensAt is timestamp && data.locksAt is timestamp &&
+        request.time >= data.opensAt && request.time < data.locksAt;
+    }
+    function validRound(data) {
+      return data.keys().hasAll(['state','opensAt','locksAt']) && data.keys().hasOnly(['state','opensAt','locksAt']) &&
+        data.state in ['DRAFT','OPEN','LOCKED','FINAL'] &&
+        (data.opensAt == null || data.opensAt is timestamp) &&
+        (data.locksAt == null || data.locksAt is timestamp) &&
+        (data.opensAt == null || data.locksAt == null || data.opensAt < data.locksAt) &&
+        (data.state != 'OPEN' || (data.opensAt is timestamp && data.locksAt is timestamp && data.opensAt < data.locksAt && request.time < data.locksAt));
+    }
+    function validName(name,maxLen) { return name is string && name.size() > 0 && name.size() <= maxLen; }
+    function validProfile(data) { return data.keys().hasOnly(['name']) && validName(data.name,80); }
+    // A private, high-entropy invite document is created by the project owner in
+    // Firebase Console. Clients cannot read invite documents or grant themselves admin.
+    match /invites/{code} { allow read, write: if false; }
+    match /admins/{uid} {
+      allow get: if self(uid);
+      allow list, write: if false;
+    }
+    match /memberships/{uid} {
+      allow get: if self(uid);
+      allow create: if self(uid) &&
+        request.resource.data.keys().hasOnly(['invite']) &&
+        request.resource.data.invite is string &&
+        request.resource.data.invite.matches('^[A-Za-z0-9_-]{16,128}$') &&
+        get(/databases/$(database)/documents/invites/$(request.resource.data.invite)).data.enabled == true;
+      allow list, update, delete: if false;
+    }
+    match /profiles/{uid} {
+      allow get: if self(uid) || member();
+      allow list: if member();
+      allow create: if self(uid) && existsAfter(memberPath(uid)) && validProfile(request.resource.data);
+      allow update: if self(uid) && member() && validProfile(request.resource.data);
+      allow delete: if false;
+    }
+    match /players/{pid} {
+      allow read: if member();
+      allow create: if admin() && validId(pid) &&
+        request.resource.data.keys().hasOnly(['name','team','position']) &&
+        validName(request.resource.data.name,100) && validName(request.resource.data.team,80) &&
+        validPosition(request.resource.data.position);
+      allow update, delete: if false;
+    }
+    function intRange(n, lower) { return n is int && n >= lower && n <= 100000; }
+    function nonnegative(n) { return intRange(n,0); }
+    function yard(n) { return intRange(n,-100000); }
+    function qb(s) {
+      return s.keys().hasOnly(['passingYards','passingTD','interceptionsThrown','fumblesLost','twoPoint','rushingYards','rushingTD']) &&
+        yard(s.passingYards) && nonnegative(s.passingTD) && nonnegative(s.interceptionsThrown) &&
+        nonnegative(s.fumblesLost) && nonnegative(s.twoPoint) && yard(s.rushingYards) && nonnegative(s.rushingTD);
+    }
+    function skill(s) {
+      return s.keys().hasOnly(['rushingYards','rushingTD','receivingYards','receivingTD','fumblesLost','twoPoint']) &&
+        yard(s.rushingYards) && nonnegative(s.rushingTD) && yard(s.receivingYards) &&
+        nonnegative(s.receivingTD) && nonnegative(s.fumblesLost) && nonnegative(s.twoPoint);
+    }
+    function kicker(s) {
+      return s.keys().hasOnly(['patMade','patMissed','fg0','fg20','fg30','fg40','fg50']) &&
+        nonnegative(s.patMade) && nonnegative(s.patMissed) && nonnegative(s.fg0) &&
+        nonnegative(s.fg20) && nonnegative(s.fg30) && nonnegative(s.fg40) && nonnegative(s.fg50);
+    }
+    function defense(s) {
+      return s.keys().hasOnly(['sacks','interceptions','fumblesRecovered','safeties','touchdowns','returnTD','pointsAllowed','yardsAllowed']) &&
+        nonnegative(s.sacks) && nonnegative(s.interceptions) && nonnegative(s.fumblesRecovered) &&
+        nonnegative(s.safeties) && nonnegative(s.touchdowns) && nonnegative(s.returnTD) &&
+        nonnegative(s.pointsAllowed) && nonnegative(s.yardsAllowed);
+    }
+    function validEntry(data,p) {
+      return data.keys().hasOnly(['status','stats']) && data.stats is map &&
+        ((data.status in ['bye','pending'] && data.stats.size() == 0) ||
+          (data.status == 'played' &&
+           ((p == 'QB' && qb(data.stats)) || (p in ['RB','WR','TE'] && skill(data.stats)) ||
+            (p == 'K' && kicker(data.stats)) || (p == 'DEF' && defense(data.stats)))));
+    }
+    function validPicks(p,positions) {
+      return p is list && p.size() == 9 && p.toSet().size() == 9 &&
+        validId(p[0]) && positions.get(p[0],'') == 'QB' &&
+        validId(p[1]) && positions.get(p[1],'') == 'RB' &&
+        validId(p[2]) && positions.get(p[2],'') == 'RB' &&
+        validId(p[3]) && positions.get(p[3],'') == 'WR' &&
+        validId(p[4]) && positions.get(p[4],'') == 'WR' &&
+        validId(p[5]) && positions.get(p[5],'') == 'WR' &&
+        validId(p[6]) && positions.get(p[6],'') == 'TE' &&
+        validId(p[7]) && positions.get(p[7],'') == 'K' &&
+        validId(p[8]) && positions.get(p[8],'') == 'DEF';
+    }
+    match /rounds/{r} {
+      allow read: if member();
+      allow create: if admin() && validRoundId(r) && validRound(request.resource.data);
+      // Once selections have been revealed, an administrator cannot reopen the round.
+      allow update: if admin() && validRoundId(r) && validRound(request.resource.data) &&
+        (!released(resource.data) || request.resource.data.state in ['LOCKED','FINAL']);
+      allow delete: if false;
+      match /catalog/{cid} {
+        allow get: if member() && cid == 'positions';
+        allow list: if false;
+        allow create, update: if admin() && validRoundId(r) && cid == 'positions' &&
+          request.resource.data.keys().hasOnly(['positions']) &&
+          request.resource.data.positions is map && request.resource.data.positions.size() <= 1500;
+        allow delete: if false;
+      }
+      match /entries/{pid} {
+        allow read: if member();
+        allow create, update: if admin() && validRoundId(r) && validId(pid) &&
+          validEntry(request.resource.data,get(/databases/$(database)/documents/players/$(pid)).data.position) &&
+          getAfter(catalogPath(r)).data.positions.get(pid,'') == get(/databases/$(database)/documents/players/$(pid)).data.position;
+        allow delete: if false;
+      }
+      match /lineups/{uid} {
+        allow get: if member() && (self(uid) || released(get(roundPath(r)).data));
+        // Collection reads are allowed only after lock. Rules are not query filters.
+        allow list: if member() && released(get(roundPath(r)).data);
+        allow create, update: if member() && self(uid) && validRoundId(r) &&
+          request.resource.data.keys().hasOnly(['picks','updatedAt']) &&
+          request.resource.data.updatedAt == request.time &&
+          openRound(get(roundPath(r)).data) &&
+          validPicks(request.resource.data.picks,get(catalogPath(r)).data.positions);
+        allow delete: if false;
+      }
+    }
+  }
+}

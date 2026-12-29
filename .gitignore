@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.firebaserc
+.firebase/
+*-debug.log
+.emulator-cache/
+.local-config/
+.tmp/

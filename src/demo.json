@@ -1,0 +1,2137 @@
+{
+  "rounds": [
+    {
+      "id": "WC",
+      "opensAt": null,
+      "locksAt": null,
+      "state": "FINAL"
+    },
+    {
+      "id": "DIV",
+      "opensAt": null,
+      "locksAt": null,
+      "state": "FINAL"
+    },
+    {
+      "id": "CONF",
+      "opensAt": null,
+      "locksAt": null,
+      "state": "FINAL"
+    },
+    {
+      "id": "SB",
+      "opensAt": null,
+      "locksAt": null,
+      "state": "FINAL"
+    }
+  ],
+  "players": [
+    {
+      "id": "aj-barner",
+      "name": "AJ Barner",
+      "position": "TE",
+      "team": ""
+    },
+    {
+      "id": "aj-brown",
+      "name": "AJ Brown",
+      "position": "WR",
+      "team": ""
+    },
+    {
+      "id": "aaron-rodgers",
+      "name": "Aaron Rodgers",
+      "position": "QB",
+      "team": ""
+    },
+    {
+      "id": "adam-thielen",
+      "name": "Adam Thielen",
+      "position": "WR",
+      "team": ""
+    },
+    {
+      "id": "andy-borregales",
+      "name": "Andy Borregales",
+      "position": "K",
+      "team": ""
+    },
+    {
+      "id": "bhayshul-tuten",
+      "name": "Bhayshul Tuten",
+      "position": "RB",
+      "team": ""
+    },
+    {
+      "id": "bills",
+      "name": "Bills",
+      "position": "DEF",
+      "team": "Bills"
+    },
+    {
+      "id": "brandin-cooks",
+      "name": "Brandin Cooks",
+      "position": "WR",
+      "team": ""
+    },
+    {
+      "id": "brenton-strange",
+      "name": "Brenton Strange",
+      "position": "TE",
+      "team": ""
+    },
+    {
+      "id": "brian-thomas",
+      "name": "Brian Thomas",
+      "position": "WR",
+      "team": ""
+    },
+    {
+      "id": "calvin-austin",
+      "name": "Calvin Austin",
+      "position": "WR",
+      "team": ""
+    },
+    {
+      "id": "cam-little",
+      "name": "Cam Little",
+      "position": "K",
+      "team": ""
+    },
+    {
+      "id": "chris-boswell",
+      "name": "Chris Boswell",
+      "position": "K",
+      "team": ""
+    },
+    {
+      "id": "christian-mccaffrey",
+      "name": "Christian McCaffrey",
+      "position": "RB",
+      "team": ""
+    },
+    {
+      "id": "colby-parkinson",
+      "name": "Colby Parkinson",
+      "position": "TE",
+      "team": ""
+    },
+    {
+      "id": "colston-loveland",
+      "name": "Colston Loveland",
+      "position": "TE",
+      "team": ""
+    },
+    {
+      "id": "cooper-kupp",
+      "name": "Cooper Kupp",
+      "position": "WR",
+      "team": ""
+    },
+    {
+      "id": "courtland-sutton",
+      "name": "Courtland Sutton",
+      "position": "WR",
+      "team": ""
+    },
+    {
+      "id": "d-andre-swift",
+      "name": "D'Andre Swift",
+      "position": "RB",
+      "team": ""
+    },
+    {
+      "id": "dk-metcalf",
+      "name": "DK Metcalf",
+      "position": "WR",
+      "team": ""
+    },
+    {
+      "id": "dallas-goedert",
+      "name": "Dallas Goedert",
+      "position": "TE",
+      "team": ""
+    },
+    {
+      "id": "dalton-kincaid",
+      "name": "Dalton Kincaid",
+      "position": "TE",
+      "team": ""
+    },
+    {
+      "id": "davante-adams",
+      "name": "Davante Adams",
+      "position": "WR",
+      "team": ""
+    },
+    {
+      "id": "drake-maye",
+      "name": "Drake Maye",
+      "position": "QB",
+      "team": ""
+    },
+    {
+      "id": "george-kittle",
+      "name": "George Kittle",
+      "position": "TE",
+      "team": ""
+    },
+    {
+      "id": "hunter-henry",
+      "name": "Hunter Henry",
+      "position": "TE",
+      "team": ""
+    },
+    {
+      "id": "jaguars",
+      "name": "Jaguars",
+      "position": "DEF",
+      "team": "Jaguars"
+    },
+    {
+      "id": "jakobi-meyers",
+      "name": "Jakobi Meyers",
+      "position": "WR",
+      "team": ""
+    },
+    {
+      "id": "james-cook",
+      "name": "James Cook",
+      "position": "RB",
+      "team": ""
+    },
+    {
+      "id": "jason-myers",
+      "name": "Jason Myers",
+      "position": "K",
+      "team": ""
+    },
+    {
+      "id": "jaxon-smith-njigba",
+      "name": "Jaxon Smith-Njigba",
+      "position": "WR",
+      "team": ""
+    },
+    {
+      "id": "jaylen-warren",
+      "name": "Jaylen Warren",
+      "position": "RB",
+      "team": ""
+    },
+    {
+      "id": "josh-allen",
+      "name": "Josh Allen",
+      "position": "QB",
+      "team": ""
+    },
+    {
+      "id": "kayshon-boutte",
+      "name": "Kayshon Boutte",
+      "position": "WR",
+      "team": ""
+    },
+    {
+      "id": "kenneth-gainwell",
+      "name": "Kenneth Gainwell",
+      "position": "RB",
+      "team": ""
+    },
+    {
+      "id": "kenneth-walker",
+      "name": "Kenneth Walker",
+      "position": "RB",
+      "team": ""
+    },
+    {
+      "id": "keon-coleman",
+      "name": "Keon Coleman",
+      "position": "WR",
+      "team": ""
+    },
+    {
+      "id": "khalil-shakir",
+      "name": "Khalil Shakir",
+      "position": "WR",
+      "team": ""
+    },
+    {
+      "id": "kyren-williams",
+      "name": "Kyren Williams",
+      "position": "RB",
+      "team": ""
+    },
+    {
+      "id": "mack-hollins",
+      "name": "Mack Hollins",
+      "position": "WR",
+      "team": ""
+    },
+    {
+      "id": "matt-prater",
+      "name": "Matt Prater",
+      "position": "K",
+      "team": ""
+    },
+    {
+      "id": "matthew-stafford",
+      "name": "Matthew Stafford",
+      "position": "QB",
+      "team": ""
+    },
+    {
+      "id": "nico-collins",
+      "name": "Nico Collins",
+      "position": "WR",
+      "team": ""
+    },
+    {
+      "id": "parker-washington",
+      "name": "Parker Washington",
+      "position": "WR",
+      "team": ""
+    },
+    {
+      "id": "pat-freiermuth",
+      "name": "Pat Freiermuth",
+      "position": "TE",
+      "team": ""
+    },
+    {
+      "id": "patriots",
+      "name": "Patriots",
+      "position": "DEF",
+      "team": "Patriots"
+    },
+    {
+      "id": "puka-nacua",
+      "name": "Puka Nacua",
+      "position": "WR",
+      "team": ""
+    },
+    {
+      "id": "rashid-shaheed",
+      "name": "Rashid Shaheed",
+      "position": "WR",
+      "team": ""
+    },
+    {
+      "id": "rhamondre-stevenson",
+      "name": "Rhamondre Stevenson",
+      "position": "RB",
+      "team": ""
+    },
+    {
+      "id": "sam-darnold",
+      "name": "Sam Darnold",
+      "position": "QB",
+      "team": ""
+    },
+    {
+      "id": "seahawks",
+      "name": "Seahawks",
+      "position": "DEF",
+      "team": "Seahawks"
+    },
+    {
+      "id": "steelers",
+      "name": "Steelers",
+      "position": "DEF",
+      "team": "Steelers"
+    },
+    {
+      "id": "stefon-diggs",
+      "name": "Stefon Diggs",
+      "position": "WR",
+      "team": ""
+    },
+    {
+      "id": "texans",
+      "name": "Texans",
+      "position": "DEF",
+      "team": "Texans"
+    },
+    {
+      "id": "travis-etienne",
+      "name": "Travis Etienne",
+      "position": "RB",
+      "team": ""
+    },
+    {
+      "id": "trevor-lawrence",
+      "name": "Trevor Lawrence",
+      "position": "QB",
+      "team": ""
+    },
+    {
+      "id": "trevyon-henderson",
+      "name": "Trevyon Henderson",
+      "position": "RB",
+      "team": ""
+    },
+    {
+      "id": "zach-charbonnet",
+      "name": "Zach Charbonnet",
+      "position": "RB",
+      "team": ""
+    }
+  ],
+  "entries": [
+    {
+      "roundId": "WC",
+      "playerId": "josh-allen",
+      "status": "played",
+      "stats": {
+        "passingYards": 273.0,
+        "passingTD": 1.0,
+        "interceptionsThrown": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0,
+        "rushingYards": 33.0,
+        "rushingTD": 2.0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "james-cook",
+      "status": "played",
+      "stats": {
+        "rushingYards": 46.0,
+        "rushingTD": 0,
+        "receivingYards": 5.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "kyren-williams",
+      "status": "played",
+      "stats": {
+        "rushingYards": 57.0,
+        "rushingTD": 0,
+        "receivingYards": 18.0,
+        "receivingTD": 1.0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "puka-nacua",
+      "status": "played",
+      "stats": {
+        "rushingYards": 14.0,
+        "rushingTD": 1.0,
+        "receivingYards": 111.0,
+        "receivingTD": 1.0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "dk-metcalf",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 42.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "jaxon-smith-njigba",
+      "status": "bye",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "hunter-henry",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 64.0,
+        "receivingTD": 1.0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "chris-boswell",
+      "status": "played",
+      "stats": {
+        "patMade": 0,
+        "patMissed": 0,
+        "fg0": 0,
+        "fg20": 0,
+        "fg30": 2.0,
+        "fg40": 0,
+        "fg50": 0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "seahawks",
+      "status": "bye",
+      "stats": {
+        "sacks": 0,
+        "interceptions": 0,
+        "fumblesRecovered": 0,
+        "safeties": 0,
+        "touchdowns": 0,
+        "returnTD": 0,
+        "pointsAllowed": 0,
+        "yardsAllowed": 0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "trevor-lawrence",
+      "status": "played",
+      "stats": {
+        "passingYards": 207.0,
+        "passingTD": 3.0,
+        "interceptionsThrown": 2.0,
+        "fumblesLost": 0,
+        "twoPoint": 0,
+        "rushingYards": 31.0,
+        "rushingTD": 0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "bhayshul-tuten",
+      "status": "played",
+      "stats": {
+        "rushingYards": 51.0,
+        "rushingTD": 0,
+        "receivingYards": 0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "travis-etienne",
+      "status": "played",
+      "stats": {
+        "rushingYards": 67.0,
+        "rushingTD": 0,
+        "receivingYards": 49.0,
+        "receivingTD": 1.0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "brian-thomas",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 21.0,
+        "receivingTD": 1.0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "jakobi-meyers",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 12.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "parker-washington",
+      "status": "played",
+      "stats": {
+        "rushingYards": 2.0,
+        "rushingTD": 0,
+        "receivingYards": 107.0,
+        "receivingTD": 1.0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "brenton-strange",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 9.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "cam-little",
+      "status": "played",
+      "stats": {
+        "patMade": 3.0,
+        "patMissed": 0,
+        "fg0": 0,
+        "fg20": 0,
+        "fg30": 0,
+        "fg40": 1.0,
+        "fg50": 0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "jaguars",
+      "status": "played",
+      "stats": {
+        "sacks": 1.0,
+        "interceptions": 0,
+        "fumblesRecovered": 1.0,
+        "safeties": 0,
+        "touchdowns": 0,
+        "returnTD": 0,
+        "pointsAllowed": 27.0,
+        "yardsAllowed": 340.0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "aaron-rodgers",
+      "status": "played",
+      "stats": {
+        "passingYards": 146.0,
+        "passingTD": 0,
+        "interceptionsThrown": 1.0,
+        "fumblesLost": 1.0,
+        "twoPoint": 0,
+        "rushingYards": 0,
+        "rushingTD": 0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "jaylen-warren",
+      "status": "played",
+      "stats": {
+        "rushingYards": 43.0,
+        "rushingTD": 0,
+        "receivingYards": 4.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "kenneth-gainwell",
+      "status": "played",
+      "stats": {
+        "rushingYards": 20.0,
+        "rushingTD": 0,
+        "receivingYards": 26.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "calvin-austin",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 8.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "adam-thielen",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 25.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "pat-freiermuth",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 18.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "steelers",
+      "status": "played",
+      "stats": {
+        "sacks": 3.0,
+        "interceptions": 1.0,
+        "fumblesRecovered": 2.0,
+        "safeties": 0,
+        "touchdowns": 0,
+        "returnTD": 0,
+        "pointsAllowed": 30.0,
+        "yardsAllowed": 408.0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "courtland-sutton",
+      "status": "bye",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "dallas-goedert",
+      "status": "played",
+      "stats": {
+        "rushingYards": 1.0,
+        "rushingTD": 1.0,
+        "receivingYards": 33.0,
+        "receivingTD": 1.0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "jason-myers",
+      "status": "bye",
+      "stats": {
+        "patMade": 0,
+        "patMissed": 0,
+        "fg0": 0,
+        "fg20": 0,
+        "fg30": 0,
+        "fg40": 0,
+        "fg50": 0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "zach-charbonnet",
+      "status": "bye",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "davante-adams",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 72.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "d-andre-swift",
+      "status": "played",
+      "stats": {
+        "rushingYards": 54.0,
+        "rushingTD": 1.0,
+        "receivingYards": 38.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "nico-collins",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 21.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "aj-brown",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 25.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "george-kittle",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 6.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "matt-prater",
+      "status": "played",
+      "stats": {
+        "patMade": 3.0,
+        "patMissed": 0,
+        "fg0": 0,
+        "fg20": 0,
+        "fg30": 0,
+        "fg40": 1.0,
+        "fg50": 1.0
+      }
+    },
+    {
+      "roundId": "WC",
+      "playerId": "texans",
+      "status": "played",
+      "stats": {
+        "sacks": 4.0,
+        "interceptions": 1.0,
+        "fumblesRecovered": 1.0,
+        "safeties": 0,
+        "touchdowns": 0,
+        "returnTD": 0,
+        "pointsAllowed": 6.0,
+        "yardsAllowed": 175.0
+      }
+    },
+    {
+      "roundId": "DIV",
+      "playerId": "josh-allen",
+      "status": "played",
+      "stats": {
+        "passingYards": 283.0,
+        "passingTD": 3.0,
+        "interceptionsThrown": 2.0,
+        "fumblesLost": 2.0,
+        "twoPoint": 0,
+        "rushingYards": 66.0,
+        "rushingTD": 0
+      }
+    },
+    {
+      "roundId": "DIV",
+      "playerId": "james-cook",
+      "status": "played",
+      "stats": {
+        "rushingYards": 117.0,
+        "rushingTD": 0,
+        "receivingYards": 24.0,
+        "receivingTD": 0,
+        "fumblesLost": 1.0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "DIV",
+      "playerId": "kyren-williams",
+      "status": "played",
+      "stats": {
+        "rushingYards": 87.0,
+        "rushingTD": 2.0,
+        "receivingYards": 30.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "DIV",
+      "playerId": "puka-nacua",
+      "status": "played",
+      "stats": {
+        "rushingYards": 6.0,
+        "rushingTD": 0,
+        "receivingYards": 56.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "DIV",
+      "playerId": "kayshon-boutte",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 75.0,
+        "receivingTD": 1.0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "DIV",
+      "playerId": "jaxon-smith-njigba",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 19.0,
+        "receivingTD": 1.0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "DIV",
+      "playerId": "hunter-henry",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 5.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "DIV",
+      "playerId": "jason-myers",
+      "status": "played",
+      "stats": {
+        "patMade": 5.0,
+        "patMissed": 0,
+        "fg0": 0,
+        "fg20": 1.0,
+        "fg30": 1.0,
+        "fg40": 0,
+        "fg50": 0
+      }
+    },
+    {
+      "roundId": "DIV",
+      "playerId": "seahawks",
+      "status": "played",
+      "stats": {
+        "sacks": 2.0,
+        "interceptions": 1.0,
+        "fumblesRecovered": 2.0,
+        "safeties": 0,
+        "touchdowns": 0,
+        "returnTD": 1.0,
+        "pointsAllowed": 6.0,
+        "yardsAllowed": 236.0
+      }
+    },
+    {
+      "roundId": "DIV",
+      "playerId": "sam-darnold",
+      "status": "played",
+      "stats": {
+        "passingYards": 124.0,
+        "passingTD": 1.0,
+        "interceptionsThrown": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0,
+        "rushingYards": 0,
+        "rushingTD": 0
+      }
+    },
+    {
+      "roundId": "DIV",
+      "playerId": "zach-charbonnet",
+      "status": "played",
+      "stats": {
+        "rushingYards": 20.0,
+        "rushingTD": 0,
+        "receivingYards": 0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "DIV",
+      "playerId": "kenneth-walker",
+      "status": "played",
+      "stats": {
+        "rushingYards": 116.0,
+        "rushingTD": 3.0,
+        "receivingYards": 29.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "DIV",
+      "playerId": "cooper-kupp",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 60.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "DIV",
+      "playerId": "rashid-shaheed",
+      "status": "played",
+      "stats": {
+        "rushingYards": 27.0,
+        "rushingTD": 0,
+        "receivingYards": 0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "DIV",
+      "playerId": "aj-barner",
+      "status": "played",
+      "stats": {
+        "rushingYards": 2.0,
+        "rushingTD": 0,
+        "receivingYards": 0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "DIV",
+      "playerId": "christian-mccaffrey",
+      "status": "played",
+      "stats": {
+        "rushingYards": 35.0,
+        "rushingTD": 0,
+        "receivingYards": 39.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "DIV",
+      "playerId": "khalil-shakir",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 75.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "DIV",
+      "playerId": "brandin-cooks",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 20.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "DIV",
+      "playerId": "keon-coleman",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 10.0,
+        "receivingTD": 1.0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "DIV",
+      "playerId": "dalton-kincaid",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 83.0,
+        "receivingTD": 1.0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "DIV",
+      "playerId": "matt-prater",
+      "status": "played",
+      "stats": {
+        "patMade": 3.0,
+        "patMissed": 0,
+        "fg0": 0,
+        "fg20": 0,
+        "fg30": 2.0,
+        "fg40": 0,
+        "fg50": 1.0
+      }
+    },
+    {
+      "roundId": "DIV",
+      "playerId": "bills",
+      "status": "played",
+      "stats": {
+        "sacks": 0,
+        "interceptions": 1.0,
+        "fumblesRecovered": 0,
+        "safeties": 0,
+        "touchdowns": 0,
+        "returnTD": 0,
+        "pointsAllowed": 33.0,
+        "yardsAllowed": 349.0
+      }
+    },
+    {
+      "roundId": "DIV",
+      "playerId": "courtland-sutton",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 53.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "DIV",
+      "playerId": "drake-maye",
+      "status": "played",
+      "stats": {
+        "passingYards": 179.0,
+        "passingTD": 3.0,
+        "interceptionsThrown": 1.0,
+        "fumblesLost": 2.0,
+        "twoPoint": 0,
+        "rushingYards": 10.0,
+        "rushingTD": 0
+      }
+    },
+    {
+      "roundId": "DIV",
+      "playerId": "davante-adams",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 24.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "DIV",
+      "playerId": "colston-loveland",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 56.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "DIV",
+      "playerId": "patriots",
+      "status": "played",
+      "stats": {
+        "sacks": 3.0,
+        "interceptions": 4.0,
+        "fumblesRecovered": 1.0,
+        "safeties": 0,
+        "touchdowns": 0,
+        "returnTD": 0,
+        "pointsAllowed": 16.0,
+        "yardsAllowed": 241.0
+      }
+    },
+    {
+      "roundId": "DIV",
+      "playerId": "d-andre-swift",
+      "status": "played",
+      "stats": {
+        "rushingYards": 76.0,
+        "rushingTD": 0,
+        "receivingYards": 0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "DIV",
+      "playerId": "nico-collins",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "DIV",
+      "playerId": "texans",
+      "status": "played",
+      "stats": {
+        "sacks": 5.0,
+        "interceptions": 1.0,
+        "fumblesRecovered": 2.0,
+        "safeties": 0,
+        "touchdowns": 0,
+        "returnTD": 0,
+        "pointsAllowed": 28.0,
+        "yardsAllowed": 248.0
+      }
+    },
+    {
+      "roundId": "CONF",
+      "playerId": "drake-maye",
+      "status": "played",
+      "stats": {
+        "passingYards": 86.0,
+        "passingTD": 0,
+        "interceptionsThrown": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0,
+        "rushingYards": 65.0,
+        "rushingTD": 1.0
+      }
+    },
+    {
+      "roundId": "CONF",
+      "playerId": "rhamondre-stevenson",
+      "status": "played",
+      "stats": {
+        "rushingYards": 71.0,
+        "rushingTD": 0,
+        "receivingYards": 0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "CONF",
+      "playerId": "kyren-williams",
+      "status": "played",
+      "stats": {
+        "rushingYards": 39.0,
+        "rushingTD": 0,
+        "receivingYards": 22.0,
+        "receivingTD": 1.0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "CONF",
+      "playerId": "puka-nacua",
+      "status": "played",
+      "stats": {
+        "rushingYards": 4.0,
+        "rushingTD": 0,
+        "receivingYards": 165.0,
+        "receivingTD": 1.0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "CONF",
+      "playerId": "kayshon-boutte",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 6.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "CONF",
+      "playerId": "jaxon-smith-njigba",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 153.0,
+        "receivingTD": 1.0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "CONF",
+      "playerId": "hunter-henry",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 12.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "CONF",
+      "playerId": "jason-myers",
+      "status": "played",
+      "stats": {
+        "patMade": 4.0,
+        "patMissed": 0,
+        "fg0": 0,
+        "fg20": 1.0,
+        "fg30": 0,
+        "fg40": 0,
+        "fg50": 0
+      }
+    },
+    {
+      "roundId": "CONF",
+      "playerId": "seahawks",
+      "status": "played",
+      "stats": {
+        "sacks": 1.0,
+        "interceptions": 0,
+        "fumblesRecovered": 0,
+        "safeties": 0,
+        "touchdowns": 0,
+        "returnTD": 0,
+        "pointsAllowed": 27.0,
+        "yardsAllowed": 479.0
+      }
+    },
+    {
+      "roundId": "CONF",
+      "playerId": "sam-darnold",
+      "status": "played",
+      "stats": {
+        "passingYards": 346.0,
+        "passingTD": 3.0,
+        "interceptionsThrown": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0,
+        "rushingYards": 9.0,
+        "rushingTD": 0
+      }
+    },
+    {
+      "roundId": "CONF",
+      "playerId": "zach-charbonnet",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "CONF",
+      "playerId": "kenneth-walker",
+      "status": "played",
+      "stats": {
+        "rushingYards": 62.0,
+        "rushingTD": 1.0,
+        "receivingYards": 49.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "CONF",
+      "playerId": "cooper-kupp",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 36.0,
+        "receivingTD": 1.0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "CONF",
+      "playerId": "rashid-shaheed",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 51.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "CONF",
+      "playerId": "aj-barner",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 13.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "CONF",
+      "playerId": "trevyon-henderson",
+      "status": "played",
+      "stats": {
+        "rushingYards": 5.0,
+        "rushingTD": 0,
+        "receivingYards": 0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "CONF",
+      "playerId": "stefon-diggs",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 17.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "CONF",
+      "playerId": "mack-hollins",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 51.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "CONF",
+      "playerId": "andy-borregales",
+      "status": "played",
+      "stats": {
+        "patMade": 1.0,
+        "patMissed": 0,
+        "fg0": 0,
+        "fg20": 1.0,
+        "fg30": 0,
+        "fg40": 0,
+        "fg50": 0
+      }
+    },
+    {
+      "roundId": "CONF",
+      "playerId": "patriots",
+      "status": "played",
+      "stats": {
+        "sacks": 3.0,
+        "interceptions": 1.0,
+        "fumblesRecovered": 0,
+        "safeties": 0,
+        "touchdowns": 0,
+        "returnTD": 0,
+        "pointsAllowed": 7.0,
+        "yardsAllowed": 181.0
+      }
+    },
+    {
+      "roundId": "CONF",
+      "playerId": "matthew-stafford",
+      "status": "played",
+      "stats": {
+        "passingYards": 374.0,
+        "passingTD": 3.0,
+        "interceptionsThrown": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0,
+        "rushingYards": 16.0,
+        "rushingTD": 0
+      }
+    },
+    {
+      "roundId": "CONF",
+      "playerId": "courtland-sutton",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 17.0,
+        "receivingTD": 1.0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "CONF",
+      "playerId": "colby-parkinson",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 62.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "CONF",
+      "playerId": "davante-adams",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 89.0,
+        "receivingTD": 1.0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "SB",
+      "playerId": "drake-maye",
+      "status": "played",
+      "stats": {
+        "passingYards": 295.0,
+        "passingTD": 2.0,
+        "interceptionsThrown": 2.0,
+        "fumblesLost": 1.0,
+        "twoPoint": 0,
+        "rushingYards": 37.0,
+        "rushingTD": 0
+      }
+    },
+    {
+      "roundId": "SB",
+      "playerId": "rhamondre-stevenson",
+      "status": "played",
+      "stats": {
+        "rushingYards": 23.0,
+        "rushingTD": 0,
+        "receivingYards": 40.0,
+        "receivingTD": 1.0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "SB",
+      "playerId": "trevyon-henderson",
+      "status": "played",
+      "stats": {
+        "rushingYards": 19.0,
+        "rushingTD": 0,
+        "receivingYards": 26.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "SB",
+      "playerId": "mack-hollins",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 78.0,
+        "receivingTD": 1.0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "SB",
+      "playerId": "kayshon-boutte",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 21.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "SB",
+      "playerId": "jaxon-smith-njigba",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 27.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "SB",
+      "playerId": "hunter-henry",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 31.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "SB",
+      "playerId": "jason-myers",
+      "status": "played",
+      "stats": {
+        "patMade": 2.0,
+        "patMissed": 0,
+        "fg0": 0,
+        "fg20": 1.0,
+        "fg30": 2.0,
+        "fg40": 2.0,
+        "fg50": 0
+      }
+    },
+    {
+      "roundId": "SB",
+      "playerId": "seahawks",
+      "status": "played",
+      "stats": {
+        "sacks": 6.0,
+        "interceptions": 2.0,
+        "fumblesRecovered": 1.0,
+        "safeties": 0,
+        "touchdowns": 1.0,
+        "returnTD": 0,
+        "pointsAllowed": 13.0,
+        "yardsAllowed": 331.0
+      }
+    },
+    {
+      "roundId": "SB",
+      "playerId": "sam-darnold",
+      "status": "played",
+      "stats": {
+        "passingYards": 202.0,
+        "passingTD": 1.0,
+        "interceptionsThrown": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0,
+        "rushingYards": 5.0,
+        "rushingTD": 0
+      }
+    },
+    {
+      "roundId": "SB",
+      "playerId": "zach-charbonnet",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "SB",
+      "playerId": "kenneth-walker",
+      "status": "played",
+      "stats": {
+        "rushingYards": 135.0,
+        "rushingTD": 0,
+        "receivingYards": 26.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "SB",
+      "playerId": "cooper-kupp",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 61.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "SB",
+      "playerId": "rashid-shaheed",
+      "status": "played",
+      "stats": {
+        "rushingYards": -5.0,
+        "rushingTD": 0,
+        "receivingYards": 27.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "SB",
+      "playerId": "aj-barner",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 54.0,
+        "receivingTD": 1.0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "SB",
+      "playerId": "stefon-diggs",
+      "status": "played",
+      "stats": {
+        "rushingYards": 0,
+        "rushingTD": 0,
+        "receivingYards": 37.0,
+        "receivingTD": 0,
+        "fumblesLost": 0,
+        "twoPoint": 0
+      }
+    },
+    {
+      "roundId": "SB",
+      "playerId": "andy-borregales",
+      "status": "played",
+      "stats": {
+        "patMade": 1.0,
+        "patMissed": 0,
+        "fg0": 0,
+        "fg20": 0,
+        "fg30": 0,
+        "fg40": 0,
+        "fg50": 0
+      }
+    },
+    {
+      "roundId": "SB",
+      "playerId": "patriots",
+      "status": "played",
+      "stats": {
+        "sacks": 1.0,
+        "interceptions": 0,
+        "fumblesRecovered": 0,
+        "safeties": 0,
+        "touchdowns": 0,
+        "returnTD": 0,
+        "pointsAllowed": 29.0,
+        "yardsAllowed": 335.0
+      }
+    }
+  ],
+  "participants": [
+    {
+      "id": "demo-1",
+      "name": "Osallistuja 1",
+      "role": "USER",
+      "lineups": {
+        "WC": [
+          "josh-allen",
+          "james-cook",
+          "kyren-williams",
+          "puka-nacua",
+          "dk-metcalf",
+          "jaxon-smith-njigba",
+          "hunter-henry",
+          "chris-boswell",
+          "seahawks"
+        ],
+        "DIV": [
+          "josh-allen",
+          "james-cook",
+          "kyren-williams",
+          "puka-nacua",
+          "kayshon-boutte",
+          "jaxon-smith-njigba",
+          "hunter-henry",
+          "jason-myers",
+          "seahawks"
+        ],
+        "CONF": [
+          "drake-maye",
+          "rhamondre-stevenson",
+          "kyren-williams",
+          "puka-nacua",
+          "kayshon-boutte",
+          "jaxon-smith-njigba",
+          "hunter-henry",
+          "jason-myers",
+          "seahawks"
+        ],
+        "SB": [
+          "drake-maye",
+          "rhamondre-stevenson",
+          "trevyon-henderson",
+          "mack-hollins",
+          "kayshon-boutte",
+          "jaxon-smith-njigba",
+          "hunter-henry",
+          "jason-myers",
+          "seahawks"
+        ]
+      }
+    },
+    {
+      "id": "demo-2",
+      "name": "Osallistuja 2",
+      "role": "USER",
+      "lineups": {
+        "WC": [
+          "trevor-lawrence",
+          "bhayshul-tuten",
+          "travis-etienne",
+          "brian-thomas",
+          "jakobi-meyers",
+          "parker-washington",
+          "brenton-strange",
+          "cam-little",
+          "jaguars"
+        ],
+        "DIV": [
+          "sam-darnold",
+          "zach-charbonnet",
+          "kenneth-walker",
+          "jaxon-smith-njigba",
+          "cooper-kupp",
+          "rashid-shaheed",
+          "aj-barner",
+          "jason-myers",
+          "seahawks"
+        ],
+        "CONF": [
+          "sam-darnold",
+          "zach-charbonnet",
+          "kenneth-walker",
+          "jaxon-smith-njigba",
+          "cooper-kupp",
+          "rashid-shaheed",
+          "aj-barner",
+          "jason-myers",
+          "seahawks"
+        ],
+        "SB": [
+          "sam-darnold",
+          "zach-charbonnet",
+          "kenneth-walker",
+          "jaxon-smith-njigba",
+          "cooper-kupp",
+          "rashid-shaheed",
+          "aj-barner",
+          "jason-myers",
+          "seahawks"
+        ]
+      }
+    },
+    {
+      "id": "demo-3",
+      "name": "Osallistuja 3",
+      "role": "USER",
+      "lineups": {
+        "WC": [
+          "aaron-rodgers",
+          "jaylen-warren",
+          "kenneth-gainwell",
+          "dk-metcalf",
+          "calvin-austin",
+          "adam-thielen",
+          "pat-freiermuth",
+          "chris-boswell",
+          "steelers"
+        ],
+        "DIV": [
+          "josh-allen",
+          "james-cook",
+          "christian-mccaffrey",
+          "khalil-shakir",
+          "brandin-cooks",
+          "keon-coleman",
+          "dalton-kincaid",
+          "matt-prater",
+          "bills"
+        ],
+        "CONF": [
+          "drake-maye",
+          "rhamondre-stevenson",
+          "trevyon-henderson",
+          "stefon-diggs",
+          "kayshon-boutte",
+          "mack-hollins",
+          "hunter-henry",
+          "andy-borregales",
+          "patriots"
+        ],
+        "SB": [
+          "drake-maye",
+          "rhamondre-stevenson",
+          "trevyon-henderson",
+          "stefon-diggs",
+          "kayshon-boutte",
+          "mack-hollins",
+          "hunter-henry",
+          "andy-borregales",
+          "patriots"
+        ]
+      }
+    },
+    {
+      "id": "demo-4",
+      "name": "Osallistuja 4",
+      "role": "USER",
+      "lineups": {
+        "WC": [
+          "josh-allen",
+          "james-cook",
+          "kyren-williams",
+          "jaxon-smith-njigba",
+          "puka-nacua",
+          "courtland-sutton",
+          "dallas-goedert",
+          "jason-myers",
+          "seahawks"
+        ],
+        "DIV": [
+          "josh-allen",
+          "james-cook",
+          "kyren-williams",
+          "jaxon-smith-njigba",
+          "puka-nacua",
+          "courtland-sutton",
+          "dalton-kincaid",
+          "jason-myers",
+          "seahawks"
+        ],
+        "CONF": [
+          "matthew-stafford",
+          "kenneth-walker",
+          "kyren-williams",
+          "jaxon-smith-njigba",
+          "puka-nacua",
+          "courtland-sutton",
+          "colby-parkinson",
+          "jason-myers",
+          "seahawks"
+        ],
+        "SB": [
+          "sam-darnold",
+          "kenneth-walker",
+          "trevyon-henderson",
+          "jaxon-smith-njigba",
+          "rashid-shaheed",
+          "cooper-kupp",
+          "aj-barner",
+          "jason-myers",
+          "seahawks"
+        ]
+      }
+    },
+    {
+      "id": "demo-5",
+      "name": "Osallistuja 5",
+      "role": "USER",
+      "lineups": {
+        "WC": [
+          "trevor-lawrence",
+          "travis-etienne",
+          "zach-charbonnet",
+          "courtland-sutton",
+          "davante-adams",
+          "dk-metcalf",
+          "brenton-strange",
+          "jason-myers",
+          "jaguars"
+        ],
+        "DIV": [
+          "drake-maye",
+          "kenneth-walker",
+          "zach-charbonnet",
+          "courtland-sutton",
+          "davante-adams",
+          "rashid-shaheed",
+          "colston-loveland",
+          "jason-myers",
+          "patriots"
+        ],
+        "CONF": [
+          "drake-maye",
+          "kenneth-walker",
+          "zach-charbonnet",
+          "courtland-sutton",
+          "davante-adams",
+          "rashid-shaheed",
+          "hunter-henry",
+          "jason-myers",
+          "patriots"
+        ],
+        "SB": [
+          "drake-maye",
+          "kenneth-walker",
+          "zach-charbonnet",
+          "stefon-diggs",
+          "kayshon-boutte",
+          "rashid-shaheed",
+          "hunter-henry",
+          "jason-myers",
+          "patriots"
+        ]
+      }
+    },
+    {
+      "id": "demo-6",
+      "name": "Osallistuja 6",
+      "role": "USER",
+      "lineups": {
+        "WC": [
+          "josh-allen",
+          "james-cook",
+          "d-andre-swift",
+          "puka-nacua",
+          "nico-collins",
+          "aj-brown",
+          "george-kittle",
+          "matt-prater",
+          "texans"
+        ],
+        "DIV": [
+          "josh-allen",
+          "james-cook",
+          "d-andre-swift",
+          "puka-nacua",
+          "nico-collins",
+          "jaxon-smith-njigba",
+          "dalton-kincaid",
+          "matt-prater",
+          "texans"
+        ],
+        "CONF": [
+          "sam-darnold",
+          "rhamondre-stevenson",
+          "kenneth-walker",
+          "puka-nacua",
+          "stefon-diggs",
+          "jaxon-smith-njigba",
+          "hunter-henry",
+          "jason-myers",
+          "patriots"
+        ],
+        "SB": [
+          "sam-darnold",
+          "rhamondre-stevenson",
+          "kenneth-walker",
+          "cooper-kupp",
+          "stefon-diggs",
+          "jaxon-smith-njigba",
+          "hunter-henry",
+          "jason-myers",
+          "patriots"
+        ]
+      }
+    }
+  ]
+}
