@@ -1,0 +1,128 @@
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,7 +1,8 @@
+ import {useEffect,useState} from 'react';
+ import type {ReactNode} from 'react';
+ import {Alert,AppBar,Autocomplete,Avatar,Box,Button,Chip,Container,Dialog,DialogActions,DialogContent,DialogTitle,Divider,Drawer,LinearProgress,List,ListItemButton,ListItemIcon,ListItemText,MenuItem,Paper,Stack,Tab,Tabs,Table,TableBody,TableCell,TableContainer,TableHead,TableRow,TextField,Toolbar,Typography} from '@mui/material';
+-import {SportsFootball,Leaderboard as LeaderboardIcon,GroupsOutlined,QueryStats,RuleOutlined,SettingsOutlined,Menu as MenuIcon,ArrowForward,CheckCircleOutline,LockOutlined,Sync,Logout,EmojiEventsOutlined,PersonOutline,Add} from '@mui/icons-material';
++import { createFilterOptions } from '@mui/material/Autocomplete';
++import {SportsFootball,Leaderboard as LeaderboardIcon,GroupsOutlined,QueryStats,RuleOutlined,SettingsOutlined,Menu as MenuIcon,ArrowForward,CheckCircleOutline,LockOutlined,Sync,Logout,EmojiEventsOutlined,PersonOutline,Add,Check,DoneAll} from '@mui/icons-material';
+ import {roundIds,roundNames,slots,fields,fmt,basePoints,lineupDetails,leaderboard,emptyLineup,validateLineup,isOpen,isHidden} from '../shared/domain';
+ import type {RoundId,Round,Position,Player,StatStatus,Stats,Snapshot,Participant,Lineup,Entry} from '../shared/domain';
+ import demoData from './demo.json';
+@@ -61,6 +62,106 @@
+  return <><Heading title="Pelaajatilastot" description="Kierroksen toteutuneet tilastot ja peruspisteet ennen kerrointa."/><RoundTabs value={round} onChange={setRound} data={data}/><Panel><Stack direction={{xs:'column',sm:'row'}} gap={2} p={2.5}><TextField size="small" label="Hae pelaajaa" value={search} onChange={e=>setSearch(e.target.value)} fullWidth/><TextField select size="small" label="Pelipaikka" value={position} onChange={e=>setPosition(e.target.value)} sx={{minWidth:150}}><MenuItem value="ALL">Kaikki</MenuItem>{[...new Set(slots)].map(p=><MenuItem key={p} value={p}>{p}</MenuItem>)}</TextField></Stack><TableContainer><Table sx={{minWidth:460}}><TableHead><TableRow><TableCell>Pelaaja</TableCell><TableCell>Pelipaikka</TableCell><TableCell>Tilanne</TableCell><TableCell align="right">Peruspisteet</TableCell></TableRow></TableHead><TableBody>{rows.map(({player,entry,points})=><TableRow hover key={player.id} onClick={()=>setSelected({player,entry})} sx={{cursor:'pointer'}}><TableCell><Typography fontWeight={700}>{player.name}</Typography>{player.team&&<Typography variant="caption" color="text.secondary">{player.team}</Typography>}</TableCell><TableCell><Chip size="small" label={player.position} sx={{bgcolor:positionColors[player.position]+'20',color:positionColors[player.position],fontWeight:800}}/></TableCell><TableCell>{entry.status==='played'?'Tilastot syötetty':entry.status==='bye'?'Ei ottelua':'Odottaa tilastoja'}</TableCell><TableCell align="right" sx={{fontWeight:800}}>{fmt(points)}</TableCell></TableRow>)}</TableBody></Table></TableContainer>{rows.length===0&&<Typography p={3} color="text.secondary">Ei hakua vastaavia pelaajia.</Typography>}</Panel><Dialog open={!!selected} onClose={()=>setSelected(null)} fullWidth maxWidth="xs"><DialogTitle>{selected?.player.name}</DialogTitle><DialogContent>{selected&&<><Typography color="text.secondary" mb={2}>{roundNames[round]} • {selected.player.position}</Typography>{selected.entry.status==='played'?fields[selected.player.position].map(f=><Stack key={f.key} direction="row" justifyContent="space-between" py={.8}><Typography>{f.label}</Typography><Typography fontWeight={700}>{selected.entry.stats[f.key]??'–'}</Typography></Stack>):<Alert severity="info">Ei ottelutilastoja.</Alert>}<Divider sx={{my:2}}/><Stack direction="row" justifyContent="space-between"><Typography fontWeight={800}>Peruspisteet</Typography><Typography fontWeight={800}>{fmt(basePoints(selected.player.position,selected.entry))}</Typography></Stack></>}</DialogContent><DialogActions><Button onClick={()=>setSelected(null)}>Sulje</Button></DialogActions></Dialog></>
+ }
+ function Rules(){return <><Heading title="Kilpailun säännöt" description="Pisteytys Excelin Pisteet-välilehden mukaisesti."/><Panel sx={{p:3,mb:2}}><Typography variant="h6">Joukkue ja kerroin</Typography><Typography mt={1} color="text.secondary">Valitse 1 QB, 2 RB, 3 WR, 1 TE, 1 K ja 1 DEF jokaiselle kierrokselle. Sama pelaaja voi olla vain yhdessä pelipaikassa, mutta muut osallistujat voivat valita hänet. Peräkkäisillä kierroksilla säilytetyn pelaajan kerroin on 1–4. Bye-kierroksella valittu pelaaja saa nolla pistettä mutta valinta lasketaan putkeen. Pisteet voivat olla negatiivisia ja desimaaleja. Kiinniotoista ei anneta PPR-pisteitä.</Typography></Panel><Box className="rules-grid">{(['QB','RB','K','DEF'] as Position[]).map(pos=><Panel sx={{p:2.5}} key={pos}><Typography variant="h6" mb={1}>{pos==='RB'?'RB / WR / TE':pos}</Typography>{fields[pos].filter(f=>f.factor!==undefined).map(f=><Stack direction="row" justifyContent="space-between" key={f.key} py={1} borderBottom="1px solid var(--steel-border-light)"><Typography variant="body2">{f.label}</Typography><Typography variant="body2" fontWeight={750}>{f.factor===.04?'1 / 25 yd':f.factor===.1?'1 / 10 yd':f.factor}</Typography></Stack>)}{pos==='DEF'&&<><Typography fontWeight={800} mt={2}>Päästetyt pisteet</Typography>{['0: 10','1–6: 7','7–13: 4','14–20: 1','21–27: 0','28–34: −1','35+: −4'].map(x=><Typography key={x} variant="body2" py={.5}>{x} p</Typography>)}<Typography fontWeight={800} mt={2}>Päästetyt jaardit</Typography>{['0–99: 8','100–199: 6','200–299: 4','300–399: 3','400–449: 2','450–499: 1','500+: 0'].map(x=><Typography key={x} variant="body2" py={.5}>{x} p</Typography>)}</>}</Panel>)}</Box></>}
++// Only persisted entries for this round determine the player's progress.
++// A draft in the stats form must not change the colour or the counters.
++type AdminPlayerState = 'missing'|'pending'|'played'|'bye';
++const adminStatusStyles:Record<AdminPlayerState,{label:string;bg:string;fg:string;edge:string}> = {
++ missing:{label:'Ei lisätty',bg:'#ffffff',fg:'#62605b',edge:'#dedcd5'},
++ pending:{label:'Odottaa tilastoja',bg:'#fff0c2',fg:'#795600',edge:'#ffb612'},
++ played:{label:'Tilastot syötetty',bg:'#ddf1e1',fg:'#24643a',edge:'#4c9560'},
++ bye:{label:'Ei ottelua',bg:'#ddf1e1',fg:'#24643a',edge:'#4c9560'},
++};
++const adminPlayerFilter=createFilterOptions<Player>({
++ stringify:p=>p.name+' ('+p.position+') '+(p.team||''),
++});
++function adminPlayerState(entry:Entry|undefined):AdminPlayerState {
++ if(!entry)return 'missing';
++ if(entry.status==='played'||entry.status==='bye')return entry.status;
++ return 'pending';
++}
++function AdminPlayerStatusIcon({state}:{state:AdminPlayerState}){
++ if(state==='missing')return null;
++ return state==='pending'?<Check fontSize="small" aria-hidden="true"/>:<DoneAll fontSize="small" aria-hidden="true"/>;
++}
++function AdminPlayerPicker({data,round,player,onChange}:{
++ data:Snapshot;round:RoundId;player:Player|undefined;onChange:(p:Player|null)=>void;
++}){
++ const [positionFilter,setPositionFilter]=useState<Position|'ALL'>('ALL');
++ const roundEntries=new Map(data.entries.filter(e=>e.roundId===round).map(e=>[e.playerId,e]));
++ const getState=(p:Player)=>adminPlayerState(roundEntries.get(p.id));
++ const sortedPlayers=[...data.players].sort((a,b)=>a.name.localeCompare(b.name,'fi',{sensitivity:'base'})||a.id.localeCompare(b.id));
++ const scopedPlayers=sortedPlayers.filter(p=>positionFilter==='ALL'||p.position===positionFilter);
++ const counts:Record<AdminPlayerState,number>={missing:0,pending:0,played:0,bye:0};
++ for(const p of scopedPlayers)counts[getState(p)]++;
++ const done=counts.played+counts.bye;
++ const added=counts.pending+done;
++ const totalAdded=sortedPlayers.filter(p=>getState(p)!=='missing').length;
++ const summary=[{label:'Pelaajia',value:scopedPlayers.length,bg:'#f4f3ef',fg:'#232323'},
++  {label:'Lisäämättä',value:counts.missing,bg:adminStatusStyles.missing.bg,fg:'#232323'},
++  {label:'Odottaa tilastoja',value:counts.pending,bg:adminStatusStyles.pending.bg,fg:adminStatusStyles.pending.fg},
++  {label:'Valmiit',value:done,bg:adminStatusStyles.played.bg,fg:adminStatusStyles.played.fg}];
++ return <Stack gap={2}>
++  <Stack direction={{xs:'column',sm:'row'}} justifyContent="space-between" alignItems={{sm:'center'}} gap={1.5}>
++   <Box>
++    <Typography fontWeight={800}>{roundNames[round]} – pelaajien tilanne</Typography>
++    <Typography variant="body2" color="text.secondary">{totalAdded}/{sortedPlayers.length} luettelon pelaajaa lisätty kierrokselle</Typography>
++   </Box>
++   <TextField select size="small" label="Pelipaikkasuodatus" value={positionFilter}
++    onChange={e=>setPositionFilter(e.target.value as Position|'ALL')} sx={{minWidth:185}}>
++    <MenuItem value="ALL">Kaikki pelipaikat</MenuItem>
++    {[...new Set(slots)].map(p=><MenuItem key={p} value={p}>{p}</MenuItem>)}
++   </TextField>
++  </Stack>
++  <Box>
++   <Typography variant="caption" color="text.secondary" display="block" mb={1}>{positionFilter==='ALL'?'Kaikki pelipaikat':positionFilter+' – suodatettu pelipaikka'}</Typography>
++   <Box sx={{display:'grid',gridTemplateColumns:{xs:'repeat(2, minmax(0, 1fr))',sm:'repeat(4, minmax(0, 1fr))'},gap:1}}>
++    {summary.map(item=><Box key={item.label} sx={{p:1.5,backgroundColor:item.bg,color:item.fg,border:'1px solid var(--steel-border)',borderRadius:1}}>
++     <Typography variant="h5" sx={{fontVariantNumeric:'tabular-nums'}} data-testid={'admin-count-'+item.label}>{item.value}</Typography>
++     <Typography variant="caption" fontWeight={700}>{item.label}</Typography>
++    </Box>)}
++   </Box>
++   <Typography variant="caption" color="text.secondary" component="p" mt={.8}>
++    {added}/{scopedPlayers.length} lisätty · {counts.played} tilastot syötetty · {counts.bye} ei ottelua
++   </Typography>
++  </Box>
++  <Stack direction="row" flexWrap="wrap" gap={1} alignItems="center" aria-label="Pelaajan tilan värien selite">
++   {(['missing','pending','played'] as const).map(s=><Stack key={s} direction="row" alignItems="center" gap={.7} sx={{color:adminStatusStyles[s].fg}}>
++    <Box sx={{width:16,height:16,bgcolor:adminStatusStyles[s].bg,border:'1px solid '+adminStatusStyles[s].edge,borderRadius:'4px'}}/>
++    <AdminPlayerStatusIcon state={s}/>
++    <Typography variant="caption" fontWeight={650}>{s==='played'?'Tilastot syötetty / ei ottelua':adminStatusStyles[s].label}</Typography>
++   </Stack>)}
++  </Stack>
++  <Autocomplete options={sortedPlayers} value={player||null}
++   onChange={(_,p)=>onChange(p)} isOptionEqualToValue={(a,b)=>a.id===b.id}
++   getOptionLabel={p=>p.name+' ('+p.position+')'}
++   filterOptions={(options,params)=>adminPlayerFilter(options.filter(p=>positionFilter==='ALL'||p.position===positionFilter),params)}
++   noOptionsText="Ei hakua vastaavia pelaajia"
++   renderOption={(props,p)=>{
++    const {key,...liProps}=props;
++    const savedState=getState(p);
++    const style=adminStatusStyles[savedState];
++    return <Box component="li" key={key} {...liProps} data-player-status={savedState}
++     sx={{'&&':{display:'flex',flexWrap:'wrap',justifyContent:'space-between',alignItems:'center',gap:1,
++      backgroundColor:style.bg,color:'#232323',borderBottom:'1px solid #e8e5de',
++      borderLeft:'3px solid '+(savedState==='missing'?'transparent':style.edge),minHeight:45,px:1.5,py:1},
++      '&&.Mui-focused, &&[aria-selected="true"]':{backgroundColor:style.bg,boxShadow:'inset 0 0 0 2px '+style.edge},
++      '&&.Mui-focusVisible':{outline:'2px solid #232323',outlineOffset:-2}}}>
++      <Typography variant="body2" fontWeight={600} sx={{overflowWrap:'anywhere'}}>{p.name} ({p.position})</Typography>
++      <Stack direction="row" gap={.5} alignItems="center" sx={{color:style.fg,ml:'auto'}}>
++       <AdminPlayerStatusIcon state={savedState}/>
++       <Typography variant="caption" fontWeight={700}>{style.label}</Typography>
++      </Stack>
++    </Box>;
++   }}
++   renderInput={params=><TextField {...params} label="Pelaaja"/>}
++  />
++  {player&&<Stack direction="row" alignItems="center" gap={.8} sx={{color:adminStatusStyles[getState(player)].fg}}>
++   <Box sx={{width:14,height:14,bgcolor:adminStatusStyles[getState(player)].bg,border:'1px solid '+adminStatusStyles[getState(player)].edge,borderRadius:'4px'}}/>
++   <AdminPlayerStatusIcon state={getState(player)}/>
++   <Typography variant="caption" fontWeight={700}>Tallennettu tila: {adminStatusStyles[getState(player)].label}</Typography>
++  </Stack>}
++ </Stack>
++}
+ function Admin({data,round,setRound,saveRound,saveEntry,savePlayer}:{data:Snapshot,round:RoundId,setRound:(v:RoundId)=>void,saveRound:(r:Round)=>Promise<void>,saveEntry:(e:Entry)=>Promise<void>,savePlayer:(p:Player)=>Promise<void>}){
+  const current=data.rounds.find(r=>r.id===round)!;
+  const [state,setState]=useState<Round['state']>(current.state),[opens,setOpens]=useState(''),[locks,setLocks]=useState(''),[playerId,setPlayerId]=useState(''),[status,setStatus]=useState<StatStatus>('pending'),[stats,setStats]=useState<Stats>({}),[name,setName]=useState(''),[position,setPosition]=useState<Position>('QB'),[team,setTeam]=useState(''),[message,setMessage]=useState<{type:'error'|'success',text:string}|null>(null);
+@@ -70,7 +171,7 @@
+  useEffect(()=>{const e=JSON.parse(entryJson) as Entry|null;setStatus(e?.status||'pending');setStats(e?.stats||{});},[entryJson,round,playerId]);
+  const player=data.players.find(p=>p.id===playerId);
+  const run=async(fn:()=>Promise<void>)=>{try{await fn();setMessage({type:'success',text:'Tallennettu.'})}catch(e){setMessage({type:'error',text:(e as Error).message})}};
+- return <><Heading title="Hallinta" description="Hallitse kierroksia, pelaajaluetteloa ja otteluiden tilastoja."/><RoundTabs value={round} onChange={setRound} data={data}/>{message&&<Alert severity={message.type} sx={{mb:2}}>{message.text}</Alert>}<Box className="rules-grid"><Panel sx={{p:2.5}}><Typography variant="h6" mb={2}>Kierroksen aikataulu</Typography><Stack gap={2}><TextField select label="Tila" value={state} onChange={e=>setState(e.target.value as Round['state'])}>{Object.entries(labels).map(([v,l])=><MenuItem key={v} value={v}>{l}</MenuItem>)}</TextField><TextField type="datetime-local" label="Avautuu" slotProps={{inputLabel:{shrink:true}}} value={opens} onChange={e=>setOpens(e.target.value)}/><TextField type="datetime-local" label="Sulkeutuu" slotProps={{inputLabel:{shrink:true}}} value={locks} onChange={e=>setLocks(e.target.value)}/><Button variant="contained" onClick={()=>run(async()=>{if(state==='OPEN'&&(!opens||!locks||opens>=locks))throw new Error('Aseta kelvollinen avaus- ja sulkemisaika.');await saveRound({id:round,state,opensAt:opens?new Date(opens).toISOString():null,locksAt:locks?new Date(locks).toISOString():null})})}>Tallenna kierros</Button></Stack></Panel><Panel sx={{p:2.5}}><Typography variant="h6" mb={2}>Lisää pelaaja</Typography><Stack gap={2}><TextField label="Pelaajan nimi" value={name} onChange={e=>setName(e.target.value)}/><TextField label="NFL-joukkue" value={team} onChange={e=>setTeam(e.target.value)}/><TextField select label="Pelipaikka" value={position} onChange={e=>setPosition(e.target.value as Position)}>{[...new Set(slots)].map(p=><MenuItem value={p} key={p}>{p}</MenuItem>)}</TextField><Button variant="contained" startIcon={<Add/>} disabled={!name.trim()||!team.trim()} onClick={()=>run(async()=>{const id=crypto.randomUUID();await savePlayer({id,name:name.trim(),position,team:team.trim()});setPlayerId(id);setName('');setTeam('')})}>Lisää luetteloon</Button></Stack></Panel></Box><Panel sx={{p:2.5,mt:2}}><Typography variant="h6">Kierroksen pelaajat ja tilastot</Typography><Typography color="text.secondary" variant="body2" mb={2}>Tallentaminen lisää valitun pelaajan tämän kierroksen valintalistalle. Odottaa = ei laskettua tulosta, ei ottelua = 0 pistettä.</Typography><Stack gap={2}><Autocomplete options={data.players} value={player||null} onChange={(_,p)=>setPlayerId(p?.id||'')} isOptionEqualToValue={(a,b)=>a.id===b.id} getOptionLabel={p=>p.name+' ('+p.position+')'} renderInput={params=><TextField {...params} label="Pelaaja"/>}/><TextField select label="Ottelutilanne" value={status} onChange={e=>setStatus(e.target.value as StatStatus)}><MenuItem value="pending">Odottaa tilastoja</MenuItem><MenuItem value="played">Tilastot syötetty</MenuItem><MenuItem value="bye">Ei ottelua</MenuItem></TextField>{player&&status==='played'&&<Box className="stats-fields">{fields[player.position].map(f=><TextField key={f.key} type="number" label={f.label} value={stats[f.key]??''} onChange={e=>setStats(old=>{const next={...old};if(e.target.value==='')delete next[f.key];else next[f.key]=Number(e.target.value);return next;})}/>)}</Box>}<Button variant="contained" disabled={!player} onClick={()=>run(async()=>{if(!player)return;if(status==='played'&&fields[player.position].some(f=>!Number.isFinite(stats[f.key])))throw new Error('Syötä kaikki tilastot, myös nollat.');await saveEntry({roundId:round,playerId:player.id,status,stats:status==='played'?stats:{}})})}>Tallenna pelaaja kierrokselle</Button></Stack></Panel></>
++ return <><Heading title="Hallinta" description="Hallitse kierroksia, pelaajaluetteloa ja otteluiden tilastoja."/><RoundTabs value={round} onChange={setRound} data={data}/>{message&&<Alert severity={message.type} sx={{mb:2}}>{message.text}</Alert>}<Box className="rules-grid"><Panel sx={{p:2.5}}><Typography variant="h6" mb={2}>Kierroksen aikataulu</Typography><Stack gap={2}><TextField select label="Tila" value={state} onChange={e=>setState(e.target.value as Round['state'])}>{Object.entries(labels).map(([v,l])=><MenuItem key={v} value={v}>{l}</MenuItem>)}</TextField><TextField type="datetime-local" label="Avautuu" slotProps={{inputLabel:{shrink:true}}} value={opens} onChange={e=>setOpens(e.target.value)}/><TextField type="datetime-local" label="Sulkeutuu" slotProps={{inputLabel:{shrink:true}}} value={locks} onChange={e=>setLocks(e.target.value)}/><Button variant="contained" onClick={()=>run(async()=>{if(state==='OPEN'&&(!opens||!locks||opens>=locks))throw new Error('Aseta kelvollinen avaus- ja sulkemisaika.');await saveRound({id:round,state,opensAt:opens?new Date(opens).toISOString():null,locksAt:locks?new Date(locks).toISOString():null})})}>Tallenna kierros</Button></Stack></Panel><Panel sx={{p:2.5}}><Typography variant="h6" mb={2}>Lisää pelaaja</Typography><Stack gap={2}><TextField label="Pelaajan nimi" value={name} onChange={e=>setName(e.target.value)}/><TextField label="NFL-joukkue" value={team} onChange={e=>setTeam(e.target.value)}/><TextField select label="Pelipaikka" value={position} onChange={e=>setPosition(e.target.value as Position)}>{[...new Set(slots)].map(p=><MenuItem value={p} key={p}>{p}</MenuItem>)}</TextField><Button variant="contained" startIcon={<Add/>} disabled={!name.trim()||!team.trim()} onClick={()=>run(async()=>{const id=crypto.randomUUID();await savePlayer({id,name:name.trim(),position,team:team.trim()});setPlayerId(id);setName('');setTeam('')})}>Lisää luetteloon</Button></Stack></Panel></Box><Panel sx={{p:2.5,mt:2}}><Typography variant="h6">Kierroksen pelaajat ja tilastot</Typography><Typography color="text.secondary" variant="body2" mb={2}>Tallentaminen lisää valitun pelaajan tämän kierroksen valintalistalle. Odottaa = ei laskettua tulosta, ei ottelua = 0 pistettä.</Typography><Stack gap={2}><AdminPlayerPicker data={data} round={round} player={player} onChange={p=>setPlayerId(p?.id||'')}/><TextField select label="Ottelutilanne" value={status} onChange={e=>setStatus(e.target.value as StatStatus)}><MenuItem value="pending">Odottaa tilastoja</MenuItem><MenuItem value="played">Tilastot syötetty</MenuItem><MenuItem value="bye">Ei ottelua</MenuItem></TextField>{player&&status==='played'&&<Box className="stats-fields">{fields[player.position].map(f=><TextField key={f.key} type="number" label={f.label} value={stats[f.key]??''} onChange={e=>setStats(old=>{const next={...old};if(e.target.value==='')delete next[f.key];else next[f.key]=Number(e.target.value);return next;})}/>)}</Box>}<Button variant="contained" disabled={!player} onClick={()=>run(async()=>{if(!player)return;if(status==='played'&&fields[player.position].some(f=>!Number.isFinite(stats[f.key])))throw new Error('Syötä kaikki tilastot, myös nollat.');await saveEntry({roundId:round,playerId:player.id,status,stats:status==='played'?stats:{}})})}>Tallenna pelaaja kierrokselle</Button></Stack></Panel></>
+ }
+ 
+ export default function App(){
